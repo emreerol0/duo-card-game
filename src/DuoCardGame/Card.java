@@ -44,14 +44,5 @@ public abstract class Card {
 
   //Abstract Methods
   public abstract boolean isPlayable(Card topCard);
-  
-public boolean isWild() {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'isWild'");
-}
 
-  @Override
-    public String toString() {
-        return getColor() + " " + getScore();
-    }
 }
