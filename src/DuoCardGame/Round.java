@@ -49,6 +49,10 @@ public class Round {
     }
   }
 
+  public TurnManager getTurnManager() {
+    return this.turnManager;
+  }
+
   private String selectDealer(List<Player> players) {
     String playerWithHighestCard = players.get(0).getName();
     int highestCardScore = 0;
