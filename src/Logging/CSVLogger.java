@@ -6,15 +6,15 @@ public class CSVLogger {
 
   public CSVLogger() {
     this.filePath = "";
-    this.initFile();
+    this.initFile(4);
   }
 
-  public CSVLogger(String filePath) {
+  public CSVLogger(String filePath, int playerCount) {
     this.filePath = filePath;
-    this.initFile();
+    this.initFile(playerCount);
   }
 
-  private void initFile() {
+  private void initFile(int playerCount) {
     try {
       File csvFile = new File(filePath);
 
@@ -31,10 +31,11 @@ public class CSVLogger {
       }
 
       try (BufferedWriter bw = new BufferedWriter(new FileWriter(csvFile))) {
-        bw.write("Round, Player 1, Player 2, Player 3, Player 4");
+        bw.write("Round, ");
+        for (int i=0; i<playerCount; i++) {
+          bw.write("Player " + i + ", ");
+        }
       }
-
-
     } catch (IOException e) {
       e.printStackTrace();
     }
