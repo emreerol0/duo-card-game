@@ -1,47 +1,69 @@
 package Logging;
-import java.io.*;
+
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 
 public class CSVLogger {
-  private String filePath;
 
-  public CSVLogger() {
-    this.filePath = "";
-    this.initFile(4);
-  }
+    private String filePath;
 
-  public CSVLogger(String filePath, int playerCount) {
-    this.filePath = filePath;
-    this.initFile(playerCount);
-  }
-
-  private void initFile(int playerCount) {
-    try {
-      File csvFile = new File(filePath);
-
-      // if file doesnt exist
-      if (!csvFile.exists()) {
-        // try to create a new file
-        if (csvFile.createNewFile()) {
-          System.out.println("CSV file is created at " + filePath);
-        } else {
-          System.out.println("Couldn't create CSV file...");
-        }
-      } else {
-        System.out.println("Opening CSV file...");
-      }
-
-      try (BufferedWriter bw = new BufferedWriter(new FileWriter(csvFile))) {
-        bw.write("Round, ");
-        for (int i=0; i<playerCount; i++) {
-          bw.write("Player " + (i+1));
-          if (i != playerCount - 1) {
-            bw.write(", ");
-          }
-        }
-      }
-    } catch (IOException e) {
-      e.printStackTrace();
+    public CSVLogger(String filePath) {
+        this.filePath = filePath;
     }
-  }
 
+    /**
+     * Logs a single line to the CSV file (in append mode).
+     *
+     * @param csvLine The CSV-formatted string to append.
+     */
+    private void logLine(String csvLine) {
+        try (PrintWriter pw = new PrintWriter(new FileWriter(filePath, true))) {
+            pw.println(csvLine);
+        } catch (IOException e) {
+            System.err.println("Error writing to CSV file: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Logs the header row, e.g. "Round,Player1,Player2,Player3,Player4"
+     */
+    public void logHeader(String headerLine) {
+        logLine(headerLine);
+    }
+
+    /**
+     * Logs the status for one round in CSV format,
+     * e.g. "1,200,100,0,0" if Round=1 and players' scores are 200,100,0,0.
+     */
+    public void logRoundStatus(String roundInfo) {
+        logLine(roundInfo);
+    }
+
+    /**
+     * Logs the final winner row, e.g. "Winner,Player1,Score,503"
+     */
+    public void logGameStatus(String gameInfo) {
+        logLine(gameInfo);
+    }
 }
+
+
+/*
+    Örnek Kullanım:
+ *      
+ *      CSVLogger logger = new CSVLogger("sample.csv");
+        
+        // 1. Write the header row
+        logger.logHeader("Round,Player1,Player2,Player3,Player4");
+        
+        // 2. Suppose we have 2 rounds of data:
+        // Round 1: P1=200, P2=100, P3=0, P4=0
+        logger.logRoundStatus("1,200,100,0,0");
+        
+        // Round 2: P1=300, P2=0, P3=0, P4=0
+        logger.logRoundStatus("2,300,0,0,0");
+        
+        // 3. Final winner row
+        logger.logGameStatus("Winner,Player1");
+ */
