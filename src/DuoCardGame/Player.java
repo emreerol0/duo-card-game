@@ -96,7 +96,7 @@ public class Player
     return hand.isEmpty();
   }
 
-  public Card playCard(Card topCard, DrawPile drawPile) 
+  public Card playCard(Card topCard) 
   {
     if (!topCard.getIsCardValid()) 
     {

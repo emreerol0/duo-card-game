@@ -23,7 +23,7 @@ public class DrawTwoCard extends ActionCard{
   @Override
   public void applyEffect(Round round) 
   {
-    Player nextPlayer = round..getTurnManager().getNext();
+    Player nextPlayer = round.get
     nextPlayer.getHand().drawCard(round.getDrawPile().getTopCard());
     nextPlayer.getHand().drawCard(round.getDrawPile().getTopCard());
     
