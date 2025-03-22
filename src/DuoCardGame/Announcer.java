@@ -2,6 +2,11 @@ package DuoCardGame;
 
 public class Announcer {
 
+    // Empty default constructor
+    public Announcer () {
+
+    }
+
     /**
      * Announces the game setup details including the dealer,
      * players and their 7 cards, and the starting card of the discard pile.
