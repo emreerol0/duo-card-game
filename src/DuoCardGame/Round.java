@@ -11,6 +11,14 @@ public class Round {
   private Dealer dealer;
   private boolean isValid;
 
+  public Round() {
+    this.turnManager = new TurnManager();
+    this.drawPile = new DrawPile();
+    this.discardPile = new DiscardPile();
+    this.dealer = new Dealer();
+    this.isValid = this.checkIsValid();
+  }
+
   public Round(List<Player> players, Deck deck) {
     // create the turn manager;
     this.turnManager = new TurnManager(players);
@@ -23,15 +31,16 @@ public class Round {
     // draw a card to start the discard pile
     this.discardPile = this.dealer.startDiscardPile(discardPile);
     // object is now valid
-    this.isValid = isValid();
+    this.isValid = this.checkIsValid();
   }
 
   public void playRound() throws RoundObjectIsNotValidException {
     if (this.isValid) {
       
       while (!isRoundOver()) {
+        Card topCard = this.discardPile.getDeck().peek();
         Player currPlayer = this.turnManager.getNext();
-        
+        currPlayer.playCard(this, topCard);
       }
 
 
@@ -60,7 +69,7 @@ public class Round {
     return false;
   }
 
-  private boolean isValid() {
+  private boolean checkIsValid() {
     if (turnManager == null) return false;
     if (dealer == null || dealer.getName() == null || dealer.getName().isEmpty()) return false;
     if (drawPile == null || drawPile.getDeck() == null || drawPile.getDeck().isEmpty()) return false;

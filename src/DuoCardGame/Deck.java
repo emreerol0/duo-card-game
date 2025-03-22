@@ -15,8 +15,16 @@ public class Deck {
      * Constructs a new Deck and initializes it with 109 cards.
      */
     public Deck() {
-        deck = new Stack<>();
+        this.deck = new Stack<>();
         initDeck();
+    }
+
+    /**
+     * Copy constructor
+     */
+    public Deck(Stack<Card> deck) {
+        this.deck = new Stack<>();
+        this.deck.addAll(deck);
     }
 
     /**
@@ -40,11 +48,8 @@ public class Deck {
       this.deck = deck;
 
     } else {
-
       throw new EmptyDeckException();
-
     }
-
   }
 
     /**
@@ -55,7 +60,7 @@ public class Deck {
         deck.clear();
         
         List<Card> tempList = new ArrayList<>();
-        Color[] colors = { Color.BLUE, Color.GREEN, Color.RED, Color.YELLOW };
+        List<Color> colors = Color.getColors();
 
         // Add Number Cards: one 0 and two of each 1-9 per color.
         for (Color color : colors) {
@@ -66,43 +71,25 @@ public class Deck {
                 tempList.add(new NumberCard(color, num));
                 tempList.add(new NumberCard(color, num));
             }
+
+            for (int i = 0; i < 2; i++) {
+                // Draw Two (2 per color, score = 20)
+                tempList.add(new DrawTwoCard(color));
+                // Reverse (2 per color, score = 20)
+                tempList.add(new ReverseCard(color));
+                // Skip (2 per color, score = 20)
+                tempList.add(new SkipCard(color));
+                // Wild (1 per color, score = 50)
+                tempList.add(new WildCard(color));
+                // Wild Draw Four (1 per color, score = 50)
+                tempList.add(new WildDrawFourCard(color));
+
+            }
         }
 
-        // Add Action Cards:
-        // Draw Two (2 per color, score = 20)
-        for (Color color : colors) {
-            for (int i = 0; i < 2; i++) {
-                tempList.add(new DrawTwoCard(color));
-            }
-        }
-        
-        // Reverse (2 per color, score = 20)
-        for (Color color : colors) {
-            for (int i = 0; i < 2; i++) {
-                tempList.add(new ReverseCard(color));
-            }
-        }
-        
-        // Skip (2 per color, score = 20)
-        for (Color color : colors) {
-            for (int i = 0; i < 2; i++) {
-                tempList.add(new SkipCard(color));
-            }
-        }
-        
-        // Wild (1 per color, score = 50)
-        for (Color color : colors) {
-            tempList.add(new WildCard(color));
-        }
-        
-        // Wild Draw Four (1 per color, score = 50)
-        for (Color color : colors) {
-            tempList.add(new WildDrawFourCard(color));
-        }
-        
         // Shuffle Hands (1 card, score = 40); use Color.NONE as it is not tied to a specific color.
         tempList.add(new ShuffleHandsCard());
-        
+      
         // Add all the cards from tempList to the deck.
         deck.addAll(tempList);
     }
@@ -110,11 +97,9 @@ public class Deck {
     /**
      * Shuffles the deck.
      */
-    public void shuffle() {
-        List<Card> tempList = new ArrayList<>(deck);
-        Collections.shuffle(tempList);
-        deck.clear();
-        deck.addAll(tempList);
+    public Stack<Card> shuffle() {
+        Collections.shuffle(deck);
+        return deck;
     }
 
     /**

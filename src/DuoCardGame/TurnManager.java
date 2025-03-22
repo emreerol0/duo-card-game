@@ -13,35 +13,47 @@ public class TurnManager {
     this.players = new ArrayList<>();
     this.gameDirection = Direction.LEFT;
     this.currentTurn = 0;
-    this.isValid = false;
+    this.isValid = this.checkIsValid();
   }
 
   public TurnManager(List<Player> players) {
     this.players = players;
     this.gameDirection = Direction.LEFT;
     this.currentTurn = 0;
-    this.isValid = true;
+    this.isValid = this.checkIsValid();
   }
 
   public TurnManager(List<Player> players, Direction direction, int currentTurn) {
     this.players = players;
     this.gameDirection = direction;
     this.currentTurn = currentTurn;
-    this.isValid = true;
+    this.isValid = this.checkIsValid();
   }
 
-  public Player getNext() {
-    int size = this.size();
-
-    Player nextPlayer =  (this.gameDirection == Direction.RIGHT) 
-            ? (this.players.get((this.currentTurn + 1) % size)) 
-            : (this.players.get((this.currentTurn - 1 + size) % size));
-
-    this.nextTurn();
-    return nextPlayer;
+  public Direction getGameDirection()   {
+    return this.gameDirection;
   }
 
-  public void initStartingTurn(Dealer dealer) {
+  public void setGameDirection(Direction direction)   {
+    this.gameDirection = direction;
+  }
+
+  public Player getCurrent()   {
+    return players.get(this.currentTurn);
+  }
+
+  public Player getCurrentAndAdvance()   {
+    Player currPlayer = this.getCurrent();
+    this.setTurn(this.increaseTurn(1));
+    return currPlayer;
+  }
+
+  public Player getNext()   {
+    int next = this.increaseTurn(1);
+    return players.get(next);
+  }
+
+  public void initStartingTurn(Dealer dealer)   {
     int index = 0;
     int size = this.size();
 
@@ -57,15 +69,35 @@ public class TurnManager {
                       : ((index - 1 + size) % size); 
   }
 
-  public int size() {
+  public int size()   {
     return players.size();
   }
 
-  private void nextTurn() {
+  public boolean getIsValid() {
+    return this.isValid;
+  }
+
+  public void skipTurn()   {
+    setTurn(increaseTurn(2));
+  }
+
+  private int increaseTurn(int n)   {
     int size = this.size();
 
-    this.currentTurn = (this.gameDirection == Direction.RIGHT)
-                        ? ((this.currentTurn + 1) % size)
-                        : ((this.currentTurn - 1 + size) % size);
+    return (this.gameDirection == Direction.RIGHT)
+            ? ((this.currentTurn + n) % size)
+            : ((this.currentTurn - n + size) % size);
+  }
+
+  private void setTurn(int turn)   {
+    this.currentTurn = turn;
+  }
+
+  private boolean checkIsValid() {
+    if (players == null || (players != null && players.size() == 0)) return false;
+    if (gameDirection != Direction.LEFT && gameDirection != Direction.RIGHT) return false;
+    if (currentTurn < 0 || currentTurn > players.size()) return false;
+
+    return true;
   }
 }

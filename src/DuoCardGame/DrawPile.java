@@ -3,6 +3,9 @@ package DuoCardGame;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Stack;
+
+import Exceptions.DrawPileIsEmptyException;
 
 public class DrawPile extends Deck {
 
@@ -10,22 +13,26 @@ public class DrawPile extends Deck {
   // Burayı bilemedim ??????????????????????????
   // deck kendi constructorunda init i otomatik olarak çağırdığı için bu ve diğer pile da 109 kartla oluşuyo. 
   // bu yüzden clear atılıyo burda.
-  public DrawPile() {
-    super(); // calls initDeck() from Deck
-    // Clear the deck so that the draw pile is initially empty.
-    getDeck().clear();
-}
+    public DrawPile() {
+        super(); // calls initDeck() from Deck
+        // Clear the deck so that the draw pile is initially empty.
+        getDeck().clear();
+    }
+
+    public DrawPile(Stack<Card> deck) {
+        super(deck);
+    }
 
     /**
      * Draws a card from the top of the draw pile.
      * If the draw pile is empty, throws an exception.
      *
      * @return the drawn card.
-     * @throws IllegalStateException if the draw pile is empty.
+     * @throws DrawPileIsEmptyException if the draw pile is empty.
      */
-    public Card drawCard() {
+    public Card drawCard() throws DrawPileIsEmptyException {
         if (isEmpty()) {
-            throw new IllegalStateException("Draw pile is empty. Cannot draw a card.");
+            throw new DrawPileIsEmptyException("Draw pile is empty. Cannot draw a card.");
         }
         return getDeck().pop();
     }
