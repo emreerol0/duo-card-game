@@ -1,8 +1,8 @@
 package DuoCardGame;
 
-public class WildDrawFour extends ActionCard{
+public class WildDrawFourCard extends ActionCard{
 
-  public WildDrawFour(Color color) {
+  public WildDrawFourCard(Color color) {
     super(color, 50);
   }
 
