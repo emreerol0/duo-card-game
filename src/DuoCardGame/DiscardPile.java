@@ -2,7 +2,7 @@ package DuoCardGame;
 
 import java.util.Stack;
 
-public class DiscardPile extends Deck{
+public class DiscardPile extends Deck {
   public DiscardPile() {
     super();
   }

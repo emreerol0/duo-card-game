@@ -2,6 +2,7 @@ package DuoCardGame;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 import Logging.CSVLogger;
 
@@ -14,26 +15,42 @@ public class Game {
   private ScoreManager scoreManager;
   private CSVLogger logger;
   private Announcer announcer;
+  private boolean isGameOver;
 
   public Game() {
-    this.players = new ArrayList<>();
+    this.players = initializePlayers();
     this.deck = new Deck();
     this.scoreManager = new ScoreManager();
     this.logger = new CSVLogger();
     this.announcer = new Announcer();
+    this.isGameOver = false;
   }
 
-  private void initializeGame() {
+  private List<Player> initializePlayers() {
+    // generate a random number between MINIMUM_PLAYER and MAXIMUM_PLAYER
+    Random random = new Random();
+    int randomPlayerCount = random.nextInt(MAXIMUM_PLAYER - MINIMUM_PLAYER + 1) + MINIMUM_PLAYER;
 
-  }
-
-  private void initializePlayers() {
-    int randomPlayerCount = (int)(Math.random() * 2) + 2;
+    List<Player> players = new ArrayList<>();
 
     for (int i=0; i<randomPlayerCount; i++) {
       Player player = new Player("Player " + (i+1));
+      players.add(player);
+    }
+
+    return players;
+  }
+
+  private void startGame() {
+    while (!isGameOver) {
+      Round round = new Round();
+      round.playRound(players);
     }
   }
-  
-  
+
+  private void endGame() {
+
+  }
+
+
 }

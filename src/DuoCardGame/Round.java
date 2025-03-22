@@ -1,5 +1,71 @@
 package DuoCardGame;
 
+import java.util.List;
+
+import Exceptions.RoundObjectIsNotValidException;
+
 public class Round {
-  
+  private TurnManager turnManager;
+  private DrawPile drawPile;
+  private DiscardPile discardPile;
+  private Dealer dealer;
+  private boolean isValid;
+
+  public Round(List<Player> players, Deck deck) {
+    // create the turn manager;
+    this.turnManager = new TurnManager(players);
+    // decide dealer
+    this.dealer.setName(selectDealer(players));
+    // decicde starting player
+    turnManager.initStartingTurn(dealer);
+    // shuffle and deal
+    this.drawPile = this.dealer.dealCards(deck, turnManager);
+    // draw a card to start the discard pile
+    this.discardPile = this.dealer.startDiscardPile(discardPile);
+    // object is now valid
+    this.isValid = isValid();
+  }
+
+  public void playRound() throws RoundObjectIsNotValidException {
+    if (this.isValid) {
+      
+      while (!isRoundOver()) {
+        Player currPlayer = this.turnManager.getNext();
+        
+      }
+
+
+    } else {
+      throw new RoundObjectIsNotValidException();
+    }
+  }
+
+  private String selectDealer(List<Player> players) {
+    String playerWithHighestCard = players.get(0).getName();
+    int highestCardScore = 0;
+
+    for (Player player: players) {
+      Card card = this.drawPile.drawRandomCard();
+      int score = card.getScore();
+      if (score > highestCardScore) {
+        playerWithHighestCard = player.getName();
+        highestCardScore = score;
+      }
+    }
+
+    return playerWithHighestCard;
+  }
+
+  private boolean isRoundOver() {
+    return false;
+  }
+
+  private boolean isValid() {
+    if (turnManager == null) return false;
+    if (dealer == null || dealer.getName() == null || dealer.getName().isEmpty()) return false;
+    if (drawPile == null || drawPile.getDeck() == null || drawPile.getDeck().isEmpty()) return false;
+    if (discardPile == null || discardPile.getDeck() == null || discardPile.getDeck().isEmpty()) return false;
+
+    return true;
+  }
 }

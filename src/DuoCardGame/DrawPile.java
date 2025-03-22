@@ -6,26 +6,17 @@ import java.util.Stack;
 import Exceptions.DrawPileNotEmptyException;
 import Exceptions.EmptyDeckException;
 
-public class DrawPile extends Deck{
+public class DrawPile extends Deck {
 
   public DrawPile() {
     super();
-    initDrawPile();
   }
 
   public DrawPile(Stack<Card> drawPile) {
     super(drawPile);
   }
 
-  public void initDrawPile() {
-    Stack<Card> drawPile = this.getDeck();
-    if (drawPile.isEmpty()) {
-      drawPile.addAll(initNumberCards());
-      drawPile.addAll(initActionCards());
-    }
-  }
-
-    // shuffle the discard pile and use it as the draw pile
+  // shuffle the discard pile and use it as the draw pile
   // empty the discard pile
   public void replenishDrawPile(IDeck discardPile) throws DrawPileNotEmptyException {
     // bu kontrol içerde mi yoksa dışarda mı yapılmalı
@@ -45,48 +36,7 @@ public class DrawPile extends Deck{
     return getDeck().pop();
   }
 
-    private Stack<Card> initNumberCards() {
-    Stack<Card> numberCards = new Stack<>();
-    List<Color> colors = Color.getColors();
-
-    // Each color has one "0" card and two of each other number (1-9)
-    for (Color color: colors) {
-      numberCards.add(new NumberCard(color, 0));
-      for (int i=0; i<=9; i++) {
-        numberCards.add(new NumberCard(color, i));
-        numberCards.add(new NumberCard(color, i));
-      }
-    }
-
-    return numberCards;
+  public Card drawRandomCard() {
+    throw new UnsupportedOperationException("Not implemented");
   }
-
-  // başka private bir method oluşturup (addNTimes) o şekilde ekletmek daha mı iyi olur bilemedim 
-  // böyle yaparsak çok fazla for olur gibi geldi sadece
-  private Stack<Card> initActionCards() {
-    Stack<Card> actionCards = new Stack<>();
-    List<Color> colors = Color.getColors();
-
-    // 2 action cards per color
-    for (Color color: colors) {
-      actionCards.add(new DrawTwoCard(color));
-      actionCards.add(new DrawTwoCard(color));
-
-      actionCards.add(new ReverseCard(color));
-      actionCards.add(new ReverseCard(color));
-
-      actionCards.add(new SkipCard(color));
-      actionCards.add(new SkipCard(color));
-
-      actionCards.add(new WildCard(color));
-
-      actionCards.add(new WildDrawFour(color));
-    }
-
-    // only one shuffle hands card with no color
-    actionCards.add(new ShuffleHandsCard());
-
-    return actionCards;
-  }
-  
 }
