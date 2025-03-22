@@ -32,7 +32,7 @@ public abstract class ActionCard extends Card{
   } 
 
   //Abstract Methods  
-  public abstract void applyEffect();
+  public abstract void applyEffect(Round round);
 
   //Methods 
   @Override

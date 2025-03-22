@@ -2,6 +2,8 @@ package DuoCardGame;
 
 import java.util.ArrayList;
 
+import Exceptions.DrawPileIsEmptyException;
+
 public class Player 
 {
   private String name;
@@ -96,7 +98,7 @@ public class Player
     return hand.isEmpty();
   }
 
-  public Card playCard(Card topCard) 
+  public Card playCard(Card topCard, DrawPile drawPile) 
   {
     if (!topCard.getIsCardValid()) 
     {
@@ -104,10 +106,35 @@ public class Player
     }
     
     ArrayList<Card> playableCards = hand.getPlayableCards(topCard);
-    
+
+    if (playableCards.isEmpty()) {
+      return handleDrawCard(topCard, drawPile);
+  }
+
     Card cardToPlay = selectCardToPlay(topCard, playableCards);
     hand.remove(cardToPlay);
     return cardToPlay;
+}
+
+private Card handleDrawCard(Card topCard, DrawPile drawPile) {
+  try {
+      Card drawnCard = drawPile.drawCard();
+      if (!drawnCard.getIsCardValid()) 
+      {
+          throw new IllegalArgumentException("Drawn card is not valid");
+      }
+      if (drawnCard.isPlayable(topCard)) 
+      {
+          return drawnCard;
+      } else 
+      {
+          hand.addCard(drawnCard);
+          return null;
+      }
+  } catch (DrawPileIsEmptyException e) 
+  {
+      throw new IllegalStateException("Draw pile is empty, cannot draw a card", e);
+  }
 }
 
 private Card selectCardToPlay(Card topCard, ArrayList<Card> playableCards) {
