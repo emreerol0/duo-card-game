@@ -1,21 +1,32 @@
 package DuoCardGame;
 
 public class DrawTwoCard extends ActionCard{
-
-  public DrawTwoCard(Color color) {
-    super(color, 20);
+  
+  // Default constructor
+  public DrawTwoCard() 
+  {
+    super();
+  }
+  // Full constructor
+  public DrawTwoCard(Color color) 
+  { 
+    super(color, 20, ActionCardType.DRAW_TWO);
   }
 
-  @Override
-  public void applyEffect() {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'applyEffect'");
+  // Copy constructor
+  public DrawTwoCard(DrawTwoCard drawTwoCard) 
+  {
+    super(drawTwoCard);
   }
 
+  // Methods
   @Override
-  public boolean isPlayable(Card topCard) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'isPlayable'");
+  public void applyEffect(Round round) 
+  {
+    Player nextPlayer = round..getTurnManager().getNext();
+    nextPlayer.getHand().drawCard(round.getDrawPile().getTopCard());
+    nextPlayer.getHand().drawCard(round.getDrawPile().getTopCard());
+    
   }
   
 }

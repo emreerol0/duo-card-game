@@ -50,21 +50,30 @@ public class Hand {
     // Methods
     public Integer getScore() 
     {
-        return cards.stream().mapToInt(Card::getScore).sum();
+        return cards.stream().mapToInt(Card::getCardScore).sum();
     }
     
     public ArrayList<Card> getPlayableCards(Card topCard) 
     {
+        if (!topCard.getIsCardValid()) {
+            throw new IllegalArgumentException("Card is not valid");
+        }
         return cards.stream().filter(card -> card.isPlayable(topCard)).collect(Collectors.toCollection(ArrayList::new));
     }
 
     public void remove(Card card) 
     {
+        if (!card.getIsCardValid()) {
+            throw new IllegalArgumentException("Card is not valid");
+        }
         cards.remove(card);
     }
 
     public void addCard(Card card) 
     {
+        if (!card.getIsCardValid()) {
+            throw new IllegalArgumentException("Card is not valid");
+        }
         cards.add(card);
     }
 

@@ -1,5 +1,7 @@
 package DuoCardGame;
 
+import java.util.ArrayList;
+
 public class Player 
 {
   private String name;
@@ -72,31 +74,123 @@ public class Player
     this.score = score;
   }
 
-  public void setIsValidPlayer(Boolean isValidPlayer) 
-  {
-    this.isValidPlayer = isValidPlayer;
-  }
-
   //Methods
   public void drawCard(Card card) 
   {
-    hand.addCard(card);
+    if (!card.getIsCardValid()) {
+      throw new IllegalArgumentException("Card is not valid");
+    }
+      hand.addCard(card);
   }
 
   public void drawRandomCard(Card card) 
   {
-    hand.addCard(card);
-  }
-
-  public Card playCard(Card card) 
-  {
-    hand.remove(card);
-    return card;
+    if (!card.getIsCardValid()) {
+      throw new IllegalArgumentException("Card is not valid");
+    }
+      hand.addCard(card);
   }
 
   public boolean isHandEmpty() 
   {
     return hand.isEmpty();
   }
+
+  public Card playCard(Card topCard, DrawPile drawPile) 
+  {
+    if (!topCard.getIsCardValid()) 
+    {
+        throw new IllegalArgumentException("Card is not valid");
+    }
+    
+    ArrayList<Card> playableCards = hand.getPlayableCards(topCard);
+    
+    Card cardToPlay = selectCardToPlay(topCard, playableCards);
+    hand.remove(cardToPlay);
+    return cardToPlay;
+}
+
+private Card selectCardToPlay(Card topCard, ArrayList<Card> playableCards) {
+
+    ArrayList<Card> colorMatch = new ArrayList<>();
+    ArrayList<Card> valueMatch = new ArrayList<>();
+    ArrayList<Card> wildCards = new ArrayList<>();
+    
+    // Categorize playable cards
+    for (Card card : playableCards) 
+    {
+        if (card instanceof ActionCard) 
+        {
+        ActionCard actionCard = (ActionCard) card;
+
+        if (actionCard.isWild()) 
+        {
+            wildCards.add(card);
+        } 
+      }else 
+        {
+            if (card.getColor().equals(topCard.getColor())) 
+            {
+                colorMatch.add(card);
+            }
+            if (topCard instanceof NumberCard && card instanceof NumberCard) 
+            {
+                NumberCard topNumber = (NumberCard) topCard;
+                NumberCard currentNumber = (NumberCard) card;
+                if (currentNumber.getCardValue() == topNumber.getCardValue()) 
+                {
+                    valueMatch.add(card);
+                }
+            } else if (topCard instanceof ActionCard && card instanceof ActionCard) 
+            {
+                ActionCard topAction = (ActionCard) topCard;
+                ActionCard currentAction = (ActionCard) card;
+                if (currentAction.getType() == topAction.getType()) 
+                {
+                    valueMatch.add(card);
+                }
+            }
+        }
+    }
+    
+    // Build a list of options based on available categories.
+    ArrayList<String> options = new ArrayList<>();
+    if (!colorMatch.isEmpty()) options.add("color");
+    if (!valueMatch.isEmpty()) options.add("value");
+    if (!wildCards.isEmpty()) options.add("wild");
+    
+    // Randomly choose one option.
+    int optionIndex = (int) (Math.random() * options.size());
+    String chosenOption = options.get(optionIndex);
+    
+    switch (chosenOption) 
+    {
+        case "color":
+            return getHighestScoreCard(colorMatch);
+        case "value":
+            return getRandomCard(valueMatch);
+        case "wild":
+            return getRandomCard(wildCards);
+        default:
+            return null;
+    }
+}
+
+private Card getHighestScoreCard(ArrayList<Card> cards) 
+{
+    Card highest = cards.get(0);
+    for (Card card : cards) {
+        if (card.getCardScore() > highest.getCardScore()) {
+            highest = card;
+        }
+    }
+    return highest;
+}
+
+private Card getRandomCard(ArrayList<Card> cards) 
+{
+    int randomIndex = (int) (Math.random() * cards.size());
+    return cards.get(randomIndex);
+}
 
 }
