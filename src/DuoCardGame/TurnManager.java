@@ -38,6 +38,14 @@ public class TurnManager {
     this.gameDirection = direction;
   }
 
+  public void reverseDirection() {
+    Direction dir = (this.gameDirection == Direction.RIGHT) 
+                      ? Direction.LEFT 
+                      : Direction.RIGHT;
+                      
+    setGameDirection(dir);
+  }
+
   public Player getCurrent()   {
     return players.get(this.currentTurn);
   }

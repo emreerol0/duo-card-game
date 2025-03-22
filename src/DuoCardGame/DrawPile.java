@@ -3,13 +3,12 @@ package DuoCardGame;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Random;
 import java.util.Stack;
 
 import Exceptions.DrawPileIsEmptyException;
 
 public class DrawPile extends Deck {
-
-
   // Burayı bilemedim ??????????????????????????
   // deck kendi constructorunda init i otomatik olarak çağırdığı için bu ve diğer pile da 109 kartla oluşuyo. 
   // bu yüzden clear atılıyo burda.
@@ -35,6 +34,18 @@ public class DrawPile extends Deck {
             throw new DrawPileIsEmptyException("Draw pile is empty. Cannot draw a card.");
         }
         return getDeck().pop();
+    }
+
+    public Card drawRandomCard() throws DrawPileIsEmptyException {
+        if (isEmpty()) {
+            throw new DrawPileIsEmptyException("Draw pile is empty. Cannot draw a card.");
+        }
+        
+        Stack<Card> deck = getDeck();
+        Random random = new Random();
+        int randomNumber = random.nextInt(getDeck().size());
+
+        return deck.remove(randomNumber);
     }
 
     /**

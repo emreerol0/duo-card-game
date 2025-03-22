@@ -20,7 +20,7 @@ public class Round {
     this.isValid = this.checkIsValid();
   }
 
-  public Round(List<Player> players, Deck deck) {
+  public Round(List<Player> players, Deck deck) throws DrawPileIsEmptyException {
     // create the turn manager;
     this.turnManager = new TurnManager(players);
     // decide dealer
@@ -40,14 +40,12 @@ public class Round {
       
       while (!isRoundOver()) {
         Card topCard = this.discardPile.getDeck().peek();
-        Player currPlayer = this.turnManager.getNext();
-        Card playedCard = currPlayer.playCard(topCard);
-        if (playedCard == null) {
-          currPlayer.drawCard(this.drawPile.drawCard());
+        Player currPlayer = this.turnManager.getCurrentAndAdvance();
+        Card playedCard = currPlayer.playCard(topCard, this.drawPile);
+        if (playedCard != null) {
+          this.discardPile.discardCard(playedCard);
         }
       }
-
-
     } else {
       throw new RoundObjectIsNotValidException();
     }
@@ -64,18 +62,18 @@ public class Round {
   public DiscardPile getDiscardPile() {
     return this.discardPile;
   }
-  
+
   public Dealer getDealer() {
     return this.dealer;
   }
 
-  private String selectDealer(List<Player> players) {
+  private String selectDealer(List<Player> players) throws DrawPileIsEmptyException {
     String playerWithHighestCard = players.get(0).getName();
     int highestCardScore = 0;
 
     for (Player player: players) {
       Card card = this.drawPile.drawRandomCard();
-      int score = card.getScore();
+      int score = card.getCardScore();
       if (score > highestCardScore) {
         playerWithHighestCard = player.getName();
         highestCardScore = score;
