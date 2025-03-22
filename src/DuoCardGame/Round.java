@@ -2,6 +2,7 @@ package DuoCardGame;
 
 import java.util.List;
 
+import Exceptions.DrawPileIsEmptyException;
 import Exceptions.RoundObjectIsNotValidException;
 
 public class Round {
@@ -34,13 +35,16 @@ public class Round {
     this.isValid = this.checkIsValid();
   }
 
-  public void playRound() throws RoundObjectIsNotValidException {
+  public void playRound() throws RoundObjectIsNotValidException, DrawPileIsEmptyException {
     if (this.isValid) {
       
       while (!isRoundOver()) {
         Card topCard = this.discardPile.getDeck().peek();
         Player currPlayer = this.turnManager.getNext();
-        currPlayer.playCard(this, topCard);
+        Card playedCard = currPlayer.playCard(topCard);
+        if (playedCard == null) {
+          currPlayer.drawCard(this.drawPile.drawCard());
+        }
       }
 
 
@@ -51,6 +55,18 @@ public class Round {
 
   public TurnManager getTurnManager() {
     return this.turnManager;
+  }
+
+  public DrawPile getDrawPile() {
+    return this.drawPile;
+  }
+
+  public DiscardPile getDiscardPile() {
+    return this.discardPile;
+  }
+  
+  public Dealer getDealer() {
+    return this.dealer;
   }
 
   private String selectDealer(List<Player> players) {
