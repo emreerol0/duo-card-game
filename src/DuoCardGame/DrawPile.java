@@ -1,43 +1,44 @@
 package DuoCardGame;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.Stack;
 
-public class DrawPile implements IDeck{
+import Exceptions.DrawPileNotEmptyException;
+import Exceptions.EmptyDeckException;
 
-  private Stack<Card> drawPile;
+public class DrawPile extends Deck{
 
   public DrawPile() {
-    this.drawPile = new Stack<>();
+    super();
     initDrawPile();
   }
 
   public DrawPile(Stack<Card> drawPile) {
-    this.drawPile = drawPile;
+    super(drawPile);
   }
 
   public void initDrawPile() {
+    Stack<Card> drawPile = this.getDeck();
     if (drawPile.isEmpty()) {
       drawPile.addAll(initNumberCards());
       drawPile.addAll(initActionCards());
     }
   }
 
-  @Override
-  public Stack<Card> shuffle() {
-    Collections.shuffle(drawPile);
-    return drawPile;
-  }
-
-  @Override
-  public boolean isEmpty() {
-    return drawPile.size() == 0;
-  }
-
-  @Override
-  public int size() {
-    return drawPile.size();
+    // shuffle the discard pile and use it as the draw pile
+  // empty the discard pile
+  public void replenishDrawPile(IDeck discardPile) throws DrawPileNotEmptyException {
+    // bu kontrol içerde mi yoksa dışarda mı yapılmalı
+    try {
+      if (isEmpty()) {
+        setDeck(discardPile.shuffle());
+        discardPile.setDeck(new Stack<Card>());;
+      } else {
+        throw new DrawPileNotEmptyException("Can't replenish draw pile because it is not empty.");
+      }
+    } catch (EmptyDeckException e) {
+      e.printStackTrace(); 
+    }
   }
 
     private Stack<Card> initNumberCards() {
