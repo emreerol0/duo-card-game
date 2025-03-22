@@ -18,4 +18,8 @@ public abstract class Card {
   public int getScore() {
     return score;
   }
+  @Override
+    public String toString() {
+        return getColor() + " " + getScore();
+    }
 }
