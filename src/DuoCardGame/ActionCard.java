@@ -45,7 +45,6 @@ public abstract class ActionCard extends Card{
     else return false;
   }
 
-  @Override
   public boolean isWild() {
     return this.getType() == ActionCardType.WILD ||
            this.getType() == ActionCardType.WILD_DRAW_FOUR ||
