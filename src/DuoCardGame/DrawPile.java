@@ -41,6 +41,10 @@ public class DrawPile extends Deck{
     }
   }
 
+  public Card drawCard() {
+    return getDeck().pop();
+  }
+
     private Stack<Card> initNumberCards() {
     Stack<Card> numberCards = new Stack<>();
     List<Color> colors = Color.getColors();
