@@ -6,6 +6,11 @@ public class ScoreManager {
 
     private static final int WINNING_SCORE = 500;
 
+    // Empty default constructor.
+    public ScoreManager() {
+
+    }
+
     /**
      * Calculates the score for the round.
      * The round score is determined by summing the scores of all the cards

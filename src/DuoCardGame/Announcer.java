@@ -3,7 +3,7 @@ package DuoCardGame;
 public class Announcer {
 
     // Empty default constructor
-    public Announcer () {
+    public Announcer() {
 
     }
 
