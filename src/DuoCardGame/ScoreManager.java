@@ -44,15 +44,16 @@ public class ScoreManager {
     }
 
     /**
-     * 
-     * ???????? Burda tek player'a mı bakıcak yoksa player listesini her round iterate edip oyun bitti mi diye bakcak bilemedim.
-     * 
      * Checks if the player's cumulative score has reached or exceeded the winning threshold.
      *
      * @param player the player to check for game over condition
      * @return true if the player's score is greater than or equal to the winning score, false otherwise
      */
-    public boolean isGameOver(Player player) {
-        return player.getScore() >= WINNING_SCORE;
+    public boolean isGameOver(List<Player> players) {
+        for (Player player : players) {
+            if (player.getScore() >= WINNING_SCORE)
+                return true;
+        }
+        return false;
     }
 }
