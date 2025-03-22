@@ -33,7 +33,10 @@ public class CSVLogger {
       try (BufferedWriter bw = new BufferedWriter(new FileWriter(csvFile))) {
         bw.write("Round, ");
         for (int i=0; i<playerCount; i++) {
-          bw.write("Player " + i + ", ");
+          bw.write("Player " + (i+1));
+          if (i != playerCount - 1) {
+            bw.write(", ");
+          }
         }
       }
     } catch (IOException e) {

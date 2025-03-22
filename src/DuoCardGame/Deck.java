@@ -7,25 +7,25 @@ import Exceptions.EmptyDeckException;
 
 public class Deck implements IDeck {
 
-  private Stack<Card> pile;
+  private Stack<Card> deck;
 
   public Deck() {
-    this.pile = new Stack<>();
+    this.deck = new Stack<>();
   }
 
-  public Deck(Stack<Card> pile) {
-    this.pile = pile;
+  public Deck(Stack<Card> deck) {
+    this.deck = deck;
   }
 
   @Override
   public Stack<Card> getDeck() {
-    return pile;
+    return deck;
   }
 
   @Override 
   public void setDeck(Stack<Card> deck) throws EmptyDeckException {
     if (!deck.isEmpty()) {
-      this.pile = deck;
+      this.deck = deck;
     } else {
       throw new EmptyDeckException();
     }
@@ -33,18 +33,18 @@ public class Deck implements IDeck {
 
   @Override
   public Stack<Card> shuffle() {
-    Collections.shuffle(pile);
-    return pile;
+    Collections.shuffle(deck);
+    return deck;
   }
 
   @Override
   public boolean isEmpty() {
-    return pile.size() == 0;
+    return deck.size() == 0;
   }
 
   @Override
   public int size() {
-    return pile.size();
+    return deck.size();
   }
 
 }
