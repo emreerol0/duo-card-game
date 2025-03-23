@@ -1,6 +1,7 @@
 package DuoCardGame;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 
 import Exceptions.DrawPileIsEmptyException;
 
@@ -114,6 +115,29 @@ public class Player
     }
     
     playableCards = hand.getPlayableCards(topCard);
+
+    // --- Additional Rule Implementation ---
+    // For each Wild Draw Four card, remove it if the player holds any
+    // non-wild card matching the current discard color.
+    Iterator<Card> iterator = playableCards.iterator();
+    while (iterator.hasNext()) {
+        Card card = iterator.next();
+        if (card instanceof WildDrawFourCard) {
+            boolean hasMatchingCard = false;
+            for (Card handCard : hand.getCards()) {
+                if (!(handCard instanceof WildDrawFourCard) &&
+                    handCard.getColor().equals(topCard.getColor()) &&
+                    handCard.isPlayable(topCard)) {
+                    hasMatchingCard = true;
+                    break;
+                }
+            }
+            if (hasMatchingCard) {
+                iterator.remove();
+            }
+        }
+    }
+    // --- End of Additional Rule ---
 
     if (playableCards.isEmpty()) 
     {
