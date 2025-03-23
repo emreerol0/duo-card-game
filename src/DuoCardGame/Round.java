@@ -1,6 +1,7 @@
 package DuoCardGame;
 
 import java.util.List;
+import java.util.Stack;
 
 import Exceptions.DeckIsEmptyException;
 import Exceptions.DrawPileIsEmptyException;
@@ -105,6 +106,8 @@ public class Round {
     String playerWithHighestCard = players.get(0).getName();
     int highestCardScore = 0;
 
+    // each player draws a random card
+    Stack<Card> drawnCards = new Stack<>();
     for (Player player: players) {
       Card card = deck.drawRandomCard();
       int score = card.getCardScore();
@@ -112,7 +115,11 @@ public class Round {
         playerWithHighestCard = player.getName();
         highestCardScore = score;
       }
+      drawnCards.push(card);
     }
+
+    // add the drawn cards back to the deck
+    deck.getDeck().addAll(drawnCards);
 
     return playerWithHighestCard;
   }

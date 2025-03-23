@@ -3,7 +3,6 @@ package DuoCardGame;
 import java.util.Stack;
 
 import Exceptions.DeckIsEmptyException;
-import Exceptions.DrawPileIsEmptyException;
 import Exceptions.EmptyDeckException;
 
 import java.util.ArrayList;
@@ -82,12 +81,12 @@ public class Deck {
                 tempList.add(new ReverseCard(color));
                 // Skip (2 per color, score = 20)
                 tempList.add(new SkipCard(color));
-                // Wild (1 per color, score = 50)
-                tempList.add(new WildCard(color));
-                // Wild Draw Four (1 per color, score = 50)
-                tempList.add(new WildDrawFourCard(color));
-
             }
+
+            // Wild (1 per color, score = 50)
+            tempList.add(new WildCard(color));
+            // Wild Draw Four (1 per color, score = 50)
+            tempList.add(new WildDrawFourCard(color));
         }
 
         // Shuffle Hands (1 card, score = 40); use Color.NONE as it is not tied to a specific color.
