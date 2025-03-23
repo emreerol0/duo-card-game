@@ -1,5 +1,7 @@
 package DuoCardGame;
 
+import java.util.List;
+
 public class Announcer {
 
     // Empty default constructor
@@ -21,9 +23,18 @@ public class Announcer {
                            "Player3: [Red 8, Yellow 4, Blue 2, Green 7, Red 3, Yellow 6, Blue 9]\n" +
                            "Starting card of Discard Pile: Blue 5";
      */
-    public void announceRoundStart(String info) {
+    public void announceRoundStart(String dealer, List<Player> players, Card startingCard) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Dealer: ").append(dealer).append("\n");
+    
+        for (Player player : players) {
+            sb.append(player.getName()).append(": ").append(player.getHand().getCards()).append("\n");
+        }
+    
+        sb.append("Starting card of Discard Pile: ").append(startingCard).append("\n");
+
         System.out.println("=== Game Setup ===");
-        System.out.println(info);
+        System.out.println(sb);
         System.out.println("==================");
     }
 
@@ -43,11 +54,39 @@ public class Announcer {
         String turn3 = "Game Direction: RIGHT\n" +
                        "Player3 draws card: Yellow 2";
      */
-    public void announceTurn(String info) {
+    public void announceTurn(Direction gameDirection, PlayerMove playerMove) {
+        StringBuilder sb = new StringBuilder();
+    
+        sb.append("Game Direction: ").append(gameDirection).append("\n");
+    
+        // Announce played card
+        if (playerMove.isCardPlayed()) {
+            sb.append(playerMove.getPlayer().getName())
+              .append(" played ")
+              .append(playerMove.getPlayedCard());
+    
+            if (playerMove.isActionCardPlayed()) {
+                ActionCard actionCard = (ActionCard) playerMove.getPlayedCard();
+                sb.append(" (Effect: ")
+                  .append(actionCard.getType().getEffect())
+                  .append(")");
+            }
+    
+            sb.append("\n");
+        }
+    
+        // Announce drawn card (if not played)
+        if (playerMove.isCardDrawn()) {
+            sb.append(playerMove.getPlayer().getName())
+              .append(" drew ")
+              .append(playerMove.getDrawnCard())
+              .append("\n");
+        }
+    
         System.out.println("--- Turn Info ---");
-        System.out.println(info);
+        System.out.print(sb);
         System.out.println("-----------------");
-    }
+    }    
 
     /**
      * Announces the end of the round.
@@ -58,9 +97,12 @@ public class Announcer {
      * String roundEndInfo = "Round Summary: Player1 wins the round, earning 50 points.";
      * 
      */
-    public void announceRoundEnd(String info) {
+    public void announceRoundEnd(int roundCount, Player winner) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Round ").append(roundCount).append(" ended. The winner: ").append(winner.getName());
+
         System.out.println("=== Round End ===");
-        System.out.println(info);
+        System.out.println(sb);
         System.out.println("=================");
     }
 
@@ -72,9 +114,12 @@ public class Announcer {
      * Örnek:
      * String winnerInfo = "Player1 won the game\nScore: 503";
      */
-    public void announceGameWinner(String info) {
+    public void announceGameWinner(Player gameWinner) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("The game ended. The game winner: ").append(gameWinner.getName());
+
         System.out.println("+++ Game Winner +++");
-        System.out.println(info);
+        System.out.println(sb);
         System.out.println("+++++++++++++++++++");
     }
 }

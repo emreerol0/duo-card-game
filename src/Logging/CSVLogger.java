@@ -3,6 +3,9 @@ package Logging;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.util.List;
+
+import DuoCardGame.Player;
 
 public class CSVLogger {
 
@@ -36,10 +39,23 @@ public class CSVLogger {
      * Logs the status for one round in CSV format,
      * e.g. "1,200,100,0,0" if Round=1 and players' scores are 200,100,0,0.
      */
-    public void logRoundStatus(String roundInfo) {
-        logLine(roundInfo);
+    public void logRoundStatus(int roundCount, List<Player> players, Player winner) {
+        StringBuilder line = new StringBuilder("Round " + roundCount + ", ");
+    
+        for (int i = 0; i < players.size(); i++) {
+            Player player = players.get(i);
+            // if winner get its score, otherwise score is 0
+            int score = player.getName().equals(winner.getName()) ? winner.getScore() : 0;
+            line.append(score);
+    
+            if (i < players.size() - 1) {
+                line.append(", ");
+            }
+        }
+    
+        logLine(line.toString());
     }
-
+    
     /**
      * Logs the final winner row, e.g. "Winner,Player1,Score,503"
      */

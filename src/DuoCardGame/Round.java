@@ -2,7 +2,10 @@ package DuoCardGame;
 
 import java.util.List;
 
+import javax.swing.Action;
+
 import Exceptions.DrawPileIsEmptyException;
+import Exceptions.PlayerMoveIsNotValidException;
 import Exceptions.RoundObjectIsNotValidException;
 
 public class Round {
@@ -10,6 +13,7 @@ public class Round {
   private DrawPile drawPile;
   private DiscardPile discardPile;
   private Dealer dealer;
+  private Color currentColor;
   private boolean isValid;
 
   public Round() {
@@ -30,22 +34,47 @@ public class Round {
     // shuffle and deal
     this.drawPile = this.dealer.dealCards(deck, turnManager);
     // draw a card to start the discard pile
-    this.discardPile = this.dealer.startDiscardPile(discardPile);
+    this.discardPile = this.dealer.startDiscardPile(this);
     // object is now valid
     this.isValid = this.checkIsValid();
   }
 
-  public void playRound() throws RoundObjectIsNotValidException, DrawPileIsEmptyException {
+  public Player playRound(Announcer announcer) throws RoundObjectIsNotValidException, 
+                                                      DrawPileIsEmptyException, 
+                                                      PlayerMoveIsNotValidException {
     if (this.isValid) {
       
-      while (!isRoundOver()) {
+      Player winner = null;
+      while (winner == null) {
         Card topCard = this.discardPile.getDeck().peek();
         Player currPlayer = this.turnManager.getCurrentAndAdvance();
-        Card playedCard = currPlayer.playCard(topCard, this.drawPile);
-        if (playedCard != null) {
-          this.discardPile.discardCard(playedCard);
+        PlayerMove playerMove = currPlayer.playTurn(topCard, this.drawPile);
+
+        if (!playerMove.isValid()) {
+          throw new PlayerMoveIsNotValidException();
+        }
+
+        announcer.announceTurn(this.turnManager.getGameDirection(), playerMove);
+
+        Card playedCard = playerMove.getPlayedCard();
+        // player can't play a card go to next turn
+        if (playedCard == null) {
+          continue;
+        }
+
+        if (playedCard.isActionCard()) {
+          ActionCard playedActionCard = (ActionCard) playedCard;
+          playedActionCard.applyEffect(this);
+        }
+
+        this.discardPile.discardCard(playedCard);
+
+        if (currPlayer.isHandEmpty()) {
+          winner = currPlayer;
         }
       }
+
+      return winner;
     } else {
       throw new RoundObjectIsNotValidException();
     }
@@ -67,6 +96,14 @@ public class Round {
     return this.dealer;
   }
 
+  public Color getCurrentColor() {
+    return currentColor;
+  }
+
+  public void setCurrentColor(Color newColor) {
+    this.currentColor = newColor;
+  }
+
   private String selectDealer(List<Player> players) throws DrawPileIsEmptyException {
     String playerWithHighestCard = players.get(0).getName();
     int highestCardScore = 0;
@@ -81,10 +118,6 @@ public class Round {
     }
 
     return playerWithHighestCard;
-  }
-
-  private boolean isRoundOver() {
-    return false;
   }
 
   private boolean checkIsValid() {

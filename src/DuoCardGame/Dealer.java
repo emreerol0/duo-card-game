@@ -2,6 +2,8 @@ package DuoCardGame;
 
 import java.util.Stack;
 
+import Exceptions.DrawPileIsEmptyException;
+
 public class Dealer {
   private final int NUMBER_OF_CARDS_TO_DEAL_PER_PLAYER = 7;
 
@@ -10,11 +12,12 @@ public class Dealer {
 
   public Dealer() {
     this.playerName = "";
-    this.isValid = false;
+    this.isValid = this.checkIsValid();
   }
 
   public Dealer(String playerName) {
     this.playerName = playerName;
+    this.isValid = this.checkIsValid();
   }
 
   public String getName() {
@@ -28,7 +31,7 @@ public class Dealer {
   // Shuffle the deck and give one card to each player until everyone has 7 cards
   // and then using the remaining cards create the draw pile
   public DrawPile dealCards(Deck deck, TurnManager turnManager) {
-    int numOfPlayers = turnManager.size();
+    int numOfPlayers = turnManager.getPlayerSize();
     int cardsToDeal = numOfPlayers * NUMBER_OF_CARDS_TO_DEAL_PER_PLAYER;
 
     Stack<Card> cards = deck.shuffle();
@@ -43,9 +46,44 @@ public class Dealer {
   }
 
   // Draw the top card from the draw pile and start discard pile
-  public DiscardPile startDiscardPile(Deck drawPile) {
-    Stack<Card> discardPile = new Stack<>();
-    discardPile.push(drawPile.getDeck().pop());
-    return new DiscardPile(discardPile);
+  public DiscardPile startDiscardPile(Round round) throws DrawPileIsEmptyException {
+    Deck drawPile = round.getDrawPile();
+    Stack<Card> discardStack = new Stack<>();
+    Card topCard;
+
+    // Keep drawing until we get a valid starting card (not a Wild Draw Four)
+    do {
+        if (drawPile.isEmpty()) {
+            throw new DrawPileIsEmptyException();
+        }
+
+        topCard = drawPile.getDeck().pop();
+
+        if (topCard instanceof WildDrawFourCard) {
+            // Put it back at the bottom of the draw pile
+            discardStack.insertElementAt(topCard, 0);
+            topCard = null;
+        }
+    } while (topCard == null);
+
+    // Handle if it's another action card
+    if (topCard instanceof ActionCard) {
+        ActionCard card = (ActionCard)topCard;
+        card.applyEffect(round);
+    }
+
+    discardStack.push(topCard);
+    return new DiscardPile(discardStack);
   }
+
+  public boolean isValid() {
+    return this.isValid;
+  }
+  
+  private boolean checkIsValid() {
+    if (this.playerName == "") return false;
+
+    return true;
+  }
+
 }

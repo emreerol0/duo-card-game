@@ -46,12 +46,16 @@ public class TurnManager {
     setGameDirection(dir);
   }
 
-  public Player getCurrent()   {
+  public List<Player> getPlayers() {
+    return new ArrayList<>(this.players);
+  }
+
+  public Player getCurrentPlayer()   {
     return players.get(this.currentTurn);
   }
 
   public Player getCurrentAndAdvance()   {
-    Player currPlayer = this.getCurrent();
+    Player currPlayer = this.getCurrentPlayer();
     this.setTurn(this.increaseTurn(1));
     return currPlayer;
   }
@@ -63,7 +67,7 @@ public class TurnManager {
 
   public void initStartingTurn(Dealer dealer)   {
     int index = 0;
-    int size = this.size();
+    int size = this.getPlayerSize();
 
     for (int i=0; i<players.size(); i++) {
       Player currPlayer = players.get(i);
@@ -77,7 +81,7 @@ public class TurnManager {
                       : ((index - 1 + size) % size); 
   }
 
-  public int size()   {
+  public int getPlayerSize()   {
     return players.size();
   }
 
@@ -90,7 +94,7 @@ public class TurnManager {
   }
 
   private int increaseTurn(int n)   {
-    int size = this.size();
+    int size = this.getPlayerSize();
 
     return (this.gameDirection == Direction.RIGHT)
             ? ((this.currentTurn + n) % size)

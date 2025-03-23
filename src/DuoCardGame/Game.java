@@ -4,6 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+import Exceptions.DiscardPileIsEmptyException;
+import Exceptions.DrawPileIsEmptyException;
+import Exceptions.PlayerMoveIsNotValidException;
+import Exceptions.RoundObjectIsNotValidException;
 import Logging.CSVLogger;
 
 public class Game {
@@ -11,19 +15,17 @@ public class Game {
   private final int MAXIMUM_PLAYER = 4;
 
   private List<Player> players;
-  private IDeck deck;
+  private Deck deck;
   private ScoreManager scoreManager;
   private CSVLogger logger;
   private Announcer announcer;
-  private boolean isGameOver;
 
   public Game() {
     this.players = initializePlayers();
     this.deck = new Deck();
     this.scoreManager = new ScoreManager();
-    this.logger = new CSVLogger();
+    this.logger = new CSVLogger("./game.csv");
     this.announcer = new Announcer();
-    this.isGameOver = false;
   }
 
   private List<Player> initializePlayers() {
@@ -41,16 +43,33 @@ public class Game {
     return players;
   }
 
-  private void startGame() {
-    while (!isGameOver) {
-      Round round = new Round();
-      round.playRound(players);
+  public void startGame() {
+    int roundCount = 1;
+
+    Player gameWinner = null;
+    while (gameWinner == null) {
+      try {
+        Round round = new Round(this.players, this.deck);
+        Dealer dealer = round.getDealer();
+        Card startingCard = round.getDiscardPile().getTopCard();
+
+        this.announcer.announceRoundStart(dealer.getName(), players, startingCard);
+        Player winner = round.playRound(this.announcer);
+        this.announcer.announceRoundEnd(roundCount, winner);
+
+        this.scoreManager.calculateRoundScore(winner, players);
+        this.logger.logRoundStatus(roundCount, players, winner);
+
+        gameWinner = this.scoreManager.isGameOver(players);
+        roundCount++;
+      } catch (RoundObjectIsNotValidException 
+              | DrawPileIsEmptyException 
+              | DiscardPileIsEmptyException
+              | PlayerMoveIsNotValidException e) {
+        e.printStackTrace();
+      }
     }
+
+    this.announcer.announceGameWinner(gameWinner);
   }
-
-  private void endGame() {
-
-  }
-
-
 }

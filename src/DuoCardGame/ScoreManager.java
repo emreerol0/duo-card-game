@@ -47,13 +47,13 @@ public class ScoreManager {
      * Checks if the player's cumulative score has reached or exceeded the winning threshold.
      *
      * @param player the player to check for game over condition
-     * @return true if the player's score is greater than or equal to the winning score, false otherwise
+     * @return winner if game is over, otherwise return null
      */
-    public boolean isGameOver(List<Player> players) {
+    public Player isGameOver(List<Player> players) {
         for (Player player : players) {
             if (player.getScore() >= WINNING_SCORE)
-                return true;
+                return player;
         }
-        return false;
+        return null;
     }
 }
