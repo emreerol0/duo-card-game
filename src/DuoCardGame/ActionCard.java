@@ -31,6 +31,10 @@ public abstract class ActionCard extends Card{
     return type;
   } 
 
+  public void setActionCardType(ActionCardType type) 
+  {
+    this.type = type;
+  }
   //Abstract Methods  
   public abstract void applyEffect(Round round);
 

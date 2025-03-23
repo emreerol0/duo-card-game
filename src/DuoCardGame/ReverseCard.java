@@ -2,21 +2,26 @@ package DuoCardGame;
 
 public class ReverseCard extends ActionCard{
 
+  // Default constructor
+  public ReverseCard() {
+    super();
+  }
+
   public ReverseCard(Color color) {
-    super(color, 20);
+    super(color, 20, ActionCardType.REVERSE);
+  }
+
+  // Copy constructor
+  public ReverseCard(ReverseCard reverseCard) {
+    super(reverseCard);
   }
 
   @Override
-  public void applyEffect() {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'applyEffect'");
+  public void applyEffect(Round round) 
+  {
+    round.getTurnManager().reverseDirection();
   }
 
-  @Override
-  public boolean isPlayable(Card topCard) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'isPlayable'");
-  }
 
   
 }

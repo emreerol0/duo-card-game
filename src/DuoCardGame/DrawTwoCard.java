@@ -30,6 +30,7 @@ public class DrawTwoCard extends ActionCard{
     {
         nextPlayer.getHand().addCard(round.getDrawPile().drawCard());
         nextPlayer.getHand().addCard(round.getDrawPile().drawCard());
+        round.getTurnManager().skipTurn();
     } catch (DrawPileIsEmptyException e) 
     {
         System.err.println("Draw pile is empty. Cannot draw cards: " + e.getMessage());

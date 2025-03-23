@@ -68,6 +68,13 @@ public class Hand {
         }
         cards.remove(card);
     }
+    public ArrayList<Card> removeAllCards() 
+    {
+        ArrayList<Card> removedCards = new ArrayList<>(cards);
+        cards.clear();
+        return removedCards;
+    }
+
 
     public void addCard(Card card) 
     {

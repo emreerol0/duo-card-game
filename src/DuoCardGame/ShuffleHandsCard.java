@@ -1,21 +1,109 @@
 package DuoCardGame;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Random;
+
 public class ShuffleHandsCard extends ActionCard{
 
+  // Default constructor
   public ShuffleHandsCard() {
-    super(Color.NONE, 40);
+    super();
+  }
+  // Full constructor
+  public ShuffleHandsCard(Color color) {
+    super(color, 40, ActionCardType.SHUFFLE_HANDS);
+  }
+  // Copy constructor
+  public ShuffleHandsCard(ShuffleHandsCard shuffleHandsCard) {
+    super(shuffleHandsCard);
   }
 
   @Override
-  public void applyEffect() {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'applyEffect'");
-  }
-
-  @Override
-  public boolean isPlayable(Card topCard) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'isPlayable'");
-  }
-  
+      public void applyEffect(Round round) {
+        // 1. Get all players from the game engine.
+        ArrayList<Player> players = round.getPlayers(); // Assumed accessor
+        
+        // 2. Collect all cards from every player's hand into a Shuffle Pile.
+        ArrayList<Card> shufflePile = new ArrayList<>();
+        for (Player player : players) {
+            // Assume that Hand has a method removeAllCards() that empties the hand and returns its cards.
+            ArrayList<Card> cardsFromHand = player.getHand().removeAllCards();
+            shufflePile.addAll(cardsFromHand);
+        }
+        
+        // 3. The current player shuffles the pile.
+        Player currentPlayer = round.getCurrentPlayer();
+        Collections.shuffle(shufflePile);
+        
+        // 4. Determine redistribution order using the TurnManager.
+        TurnManager turnManager = round.getTurnManager();
+        int numPlayers = turnManager.size();
+        
+        // Find the index of the current player in the players list.
+        int currentIndex = players.indexOf(currentPlayer);
+        
+        // Determine the starting index for distribution.
+        int startIndex;
+        if (turnManager.getGameDirection() == Direction.LEFT) {
+            startIndex = (currentIndex + 1) % numPlayers;
+        } else {
+            startIndex = (currentIndex - 1 + numPlayers) % numPlayers;
+        }
+        
+        // 5. Distribute the cards round-robin until the Shuffle Pile is empty.
+        int distributeIndex = startIndex;
+        while (!shufflePile.isEmpty()) {
+            Player p = players.get(distributeIndex);
+            Card cardToDeal = shufflePile.remove(0);
+            p.getHand().addCard(cardToDeal);
+            // Advance the index based on the game direction.
+            if (turnManager.getGameDirection() == Direction.LEFT) {
+                distributeIndex = (distributeIndex + 1) % numPlayers;
+            } else {
+                distributeIndex = (distributeIndex - 1 + numPlayers) % numPlayers;
+            }
+        }
+        
+        // 6. As this card functions as a Wild card, let the current player choose the next color.
+        Color chosenColor = chooseNextColor(currentPlayer);
+        round.setCurrentColor(chosenColor);
+    }
+    
+    private Color chooseNextColor(Player player) {
+        Map<Color, Integer> colorCount = new HashMap<>();
+        // Initialize counts for all valid colors.
+        for (Color color : Color.getColors()) {
+            colorCount.put(color, 0);
+        }
+        // Assumes that Hand has a getCards() method returning an ArrayList<Card>.
+        for (Card card : player.getHand().getCards()) {
+            if (card.getColor() != Color.NONE) {
+                colorCount.put(card.getColor(), colorCount.get(card.getColor()) + 1);
+            }
+        }
+        
+        int maxCount = -1;
+        ArrayList<Color> topColors = new ArrayList<>();
+        for (Map.Entry<Color, Integer> entry : colorCount.entrySet()) {
+            int count = entry.getValue();
+            if (count > maxCount) {
+                maxCount = count;
+                topColors.clear();
+                topColors.add(entry.getKey());
+            } else if (count == maxCount) {
+                topColors.add(entry.getKey());
+            }
+        }
+        
+        // Return the unique top color, or choose randomly if there is a tie.
+        if (topColors.size() == 1) {
+            return topColors.get(0);
+        } else {
+            int randomIndex = new Random().nextInt(topColors.size());
+            return topColors.get(randomIndex);
+        }
+    }
 }

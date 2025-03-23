@@ -2,22 +2,28 @@ package DuoCardGame;
 
 public class SkipCard extends ActionCard{
 
-  public SkipCard(Color color) {
-    super(color, 20);
+  // Default constructor
+  public SkipCard() 
+  {
+    super();
+  }
+
+  // Full constructor
+  public SkipCard(Color color) 
+  {
+    super(color, 20, ActionCardType.SKIP);
+  }
+
+  // Copy constructor
+  public SkipCard(SkipCard skipCard) 
+  {
+    super(skipCard);
   }
 
   @Override
-  public void applyEffect() {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'applyEffect'");
+  public void applyEffect(Round round) 
+  {
+    round.getTurnManager().skipTurn();
   }
-  
-  @Override
-  public boolean isPlayable(Card topCard) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'isPlayable'");
-  }
-
-
-  
+    
 }
