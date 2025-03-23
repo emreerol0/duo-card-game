@@ -76,9 +76,12 @@ public class Announcer {
               .append(playerMove.getPlayedCard());
     
             if (playerMove.isActionCardPlayed()) {
-                sb.append(effect).append("\n");
+                sb.append(effect);
             } 
+            
+            sb.append("\n");
         }
+
 
         for (Player player : players) {
             sb.append(player.getName()).append(": ").append(player.getHand().getCards()).append("\n");

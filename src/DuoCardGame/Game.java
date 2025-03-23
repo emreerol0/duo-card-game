@@ -29,21 +29,6 @@ public class Game {
     this.announcer = new Announcer();
   }
 
-  private List<Player> initializePlayers() {
-    // generate a random number between MINIMUM_PLAYER and MAXIMUM_PLAYER
-    Random random = new Random();
-    int randomPlayerCount = random.nextInt(MAXIMUM_PLAYER - MINIMUM_PLAYER + 1) + MINIMUM_PLAYER;
-
-    List<Player> players = new ArrayList<>();
-
-    for (int i=0; i<randomPlayerCount; i++) {
-      Player player = new Player("Player " + (i+1));
-      players.add(player);
-    }
-
-    return players;
-  }
-
   public void startGame() {
     int roundCount = 1;
 
@@ -64,6 +49,9 @@ public class Game {
         this.logger.logRoundStatus(roundCount, players, winner);
 
         gameWinner = this.scoreManager.isGameOver(players);
+
+        // clear the hands of the players after each round
+        this.resetHands();
         roundCount++;
       } catch (RoundObjectIsNotValidException 
               | DrawPileIsEmptyException 
@@ -75,5 +63,26 @@ public class Game {
     }
 
     this.announcer.announceGameWinner(gameWinner);
+  }
+
+  private List<Player> initializePlayers() {
+    // generate a random number between MINIMUM_PLAYER and MAXIMUM_PLAYER
+    Random random = new Random();
+    int randomPlayerCount = random.nextInt(MAXIMUM_PLAYER - MINIMUM_PLAYER + 1) + MINIMUM_PLAYER;
+
+    List<Player> players = new ArrayList<>();
+
+    for (int i=0; i<randomPlayerCount; i++) {
+      Player player = new Player("Player " + (i+1));
+      players.add(player);
+    }
+
+    return players;
+  }
+
+  private void resetHands() {
+    for (Player player: this.players) {
+      player.getHand().removeAllCards();
+    }
   }
 }

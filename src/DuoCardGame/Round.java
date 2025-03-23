@@ -81,8 +81,6 @@ public class Round {
         this.turnManager.advance();
       }
 
-      this.endRound();
-      
       return winner;
     } else {
       throw new RoundObjectIsNotValidException();
@@ -103,13 +101,6 @@ public class Round {
 
   public Dealer getDealer() {
     return this.dealer;
-  }
-
-  private void endRound() {
-    // after each round reset the hands of the players
-    for (Player player: this.turnManager.getPlayers()) {
-      player.getHand().removeAllCards();
-    }
   }
 
   private String selectDealer(List<Player> players, Deck deck) throws DrawPileIsEmptyException, DeckIsEmptyException {
