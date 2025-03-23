@@ -60,7 +60,7 @@ public class Announcer {
     
         sb.append("Game Direction: ").append(gameDirection).append("\n");
         sb.append("Top card ").append(topCard).append("\n");
-        sb.append("Current color: ").append(topCard.getColor());
+        sb.append("Current color: ").append(topCard.getColor().getName()).append("\n");
         
         // Announce drawn card (if not played)
         if (playerMove.isCardDrawn()) {
