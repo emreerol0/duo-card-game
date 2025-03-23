@@ -45,7 +45,7 @@ public class Player
 
   public Hand getHand() 
   {
-    return new Hand(hand);
+    return hand;
   }
   
   public Integer getScore() 
@@ -135,15 +135,10 @@ public class Player
         {
             throw new IllegalArgumentException("Drawn card is not valid");
         }
-        if (drawnCard.isPlayable(topCard)) 
-        {
-          hand.addCard(drawnCard);
-          return drawnCard;
-        } else 
-        {
-            hand.addCard(drawnCard);
-            return null;
-        }
+        
+        hand.addCard(drawnCard);
+        return drawnCard;
+        
     } catch (DrawPileIsEmptyException e) 
     {
         throw new IllegalStateException("Draw pile is empty, cannot draw a card", e);
@@ -159,16 +154,11 @@ public class Player
     // Categorize playable cards
     for (Card card : playableCards) 
     {
-        if (card.isActionCard()) 
+        if (card.isActionCard() && ((ActionCard)card).isWild()) 
         {
-        ActionCard actionCard = (ActionCard) card;
-
-        if (actionCard.isWild()) 
-        {
-            wildCards.add(card);
-        } 
-      }
-      else 
+          wildCards.add(card);
+        }
+        else 
         {
             if (card.getColor().equals(topCard.getColor())) 
             {

@@ -46,6 +46,8 @@ public class DrawPile extends Deck {
         if (discardPile.size() <= 1) {
             throw new IllegalStateException("Not enough cards in the discard pile to replenish the draw pile.");
         }
+
+        resetChosenColors(discardPile);
         // Temporarily remove the top card to keep it in the discard pile.
         Card topCard = discardPile.getDeck().pop();
         // Gather the remaining cards.
@@ -58,5 +60,19 @@ public class DrawPile extends Deck {
         Collections.shuffle(newDrawCards);
         // Add the shuffled cards to this draw pile.
         getDeck().addAll(newDrawCards);
+    }
+
+    public void resetChosenColors(DiscardPile discardPile) {
+        for (Card card: discardPile.getDeck()) {
+            if (card instanceof ShuffleHandsCard) {
+                ((ShuffleHandsCard)card).setChosenColor(null);
+            }
+            if (card instanceof WildCard) {
+                ((WildCard)card).setChosenColor(null);
+            }
+            if (card instanceof WildDrawFourCard) {
+                ((WildDrawFourCard)card).setChosenColor(null);
+            }
+        }
     }
 }

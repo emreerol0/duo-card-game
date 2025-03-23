@@ -30,7 +30,7 @@ public class Hand
     // Getters and Setters
     public ArrayList<Card> getCards() 
     {
-        return new ArrayList<>(cards);
+        return cards;
     }
     
     public void setCards(ArrayList<Card> cards) 

@@ -7,80 +7,104 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
-public class ShuffleHandsCard extends ActionCard{
+public class ShuffleHandsCard extends ActionCard {
 
-  // Default constructor
-  public ShuffleHandsCard() 
-  {
-    super();
-  }
-  // Full constructor
-  public ShuffleHandsCard(Color color)
-  {
-    super(color, 40, ActionCardType.SHUFFLE_HANDS);
-  }
-  // Copy constructor
-  public ShuffleHandsCard(ShuffleHandsCard shuffleHandsCard) 
-  {
-    super(shuffleHandsCard);
-  }
+    private Color chosenColor;
 
-  @Override
-      public void applyEffect(Round round) 
-      {
-        // 1. Get all players from the game engine.
-        List<Player> players = round.getTurnManager().getPlayers(); // Assumed accessor
-        
-        // 2. Collect all cards from every player's hand into a Shuffle Pile.
-        ArrayList<Card> shufflePile = new ArrayList<>();
-        for (Player player : players) 
-        {
-            // Assume that Hand has a method removeAllCards() that empties the hand and returns its cards.
-            ArrayList<Card> cardsFromHand = player.getHand().removeAllCards();
-            shufflePile.addAll(cardsFromHand);
-        }
-        
-        // 3. The current player shuffles the pile.
-        Player currentPlayer = round.getTurnManager().getCurrentPlayer();
-        Collections.shuffle(shufflePile);
-        
-        // 4. Determine redistribution order using the TurnManager.
-        TurnManager turnManager = round.getTurnManager();
-        int numPlayers = turnManager.getPlayerSize();
-        
-        // Find the index of the current player in the players list.
-        int currentIndex = players.indexOf(currentPlayer);
-        
-        // Determine the starting index for distribution.
-        int startIndex;
-        if (turnManager.getGameDirection() == Direction.LEFT) 
-        {
-            startIndex = (currentIndex + 1) % numPlayers;
-        } else 
-        {
-            startIndex = (currentIndex - 1 + numPlayers) % numPlayers;
-        }
-        
-        // 5. Distribute the cards round-robin until the Shuffle Pile is empty.
-        int distributeIndex = startIndex;
-        while (!shufflePile.isEmpty()) 
-        {
-            Player p = players.get(distributeIndex);
-            Card cardToDeal = shufflePile.remove(0);
-            p.getHand().addCard(cardToDeal);
-            // Advance the index based on the game direction.
-            if (turnManager.getGameDirection() == Direction.LEFT)
+    // Default constructor
+    public ShuffleHandsCard() 
+    {
+        super();
+        this.chosenColor = null;
+    }
+    // Full constructor
+    public ShuffleHandsCard(Color color)
+    {
+        super(color, 40, ActionCardType.SHUFFLE_HANDS);
+        this.chosenColor = null;
+    }
+    // Copy constructor
+    public ShuffleHandsCard(ShuffleHandsCard shuffleHandsCard) 
+    {
+        super(shuffleHandsCard);
+        this.chosenColor = shuffleHandsCard.chosenColor;
+    }
+
+    @Override
+    public void applyNormalEffect(Round round) {
+            // 1. Get all players from the game engine.
+            List<Player> players = round.getTurnManager().getPlayers(); // Assumed accessor
+            
+            // 2. Collect all cards from every player's hand into a Shuffle Pile.
+            ArrayList<Card> shufflePile = new ArrayList<>();
+            for (Player player : players) 
             {
-                distributeIndex = (distributeIndex + 1) % numPlayers;
+                // Assume that Hand has a method removeAllCards() that empties the hand and returns its cards.
+                ArrayList<Card> cardsFromHand = player.getHand().removeAllCards();
+                shufflePile.addAll(cardsFromHand);
+            }
+            
+            // 3. The current player shuffles the pile.
+            Player currentPlayer = round.getTurnManager().getCurrentPlayer();
+            Collections.shuffle(shufflePile);
+            
+            // 4. Determine redistribution order using the TurnManager.
+            TurnManager turnManager = round.getTurnManager();
+            int numPlayers = turnManager.getPlayerSize();
+            
+            // Find the index of the current player in the players list.
+            int currentIndex = players.indexOf(currentPlayer);
+            
+            // Determine the starting index for distribution.
+            int startIndex;
+            if (turnManager.getGameDirection() == Direction.LEFT) 
+            {
+                startIndex = (currentIndex + 1) % numPlayers;
             } else 
             {
-                distributeIndex = (distributeIndex - 1 + numPlayers) % numPlayers;
+                startIndex = (currentIndex - 1 + numPlayers) % numPlayers;
             }
-        }
-        
-        // 6. As this card functions as a Wild card, let the current player choose the next color.
-        Color chosenColor = chooseNextColor(currentPlayer);
-        round.setCurrentColor(chosenColor);
+            
+            // 5. Distribute the cards round-robin until the Shuffle Pile is empty.
+            int distributeIndex = startIndex;
+            while (!shufflePile.isEmpty()) 
+            {
+                Player p = players.get(distributeIndex);
+                Card cardToDeal = shufflePile.remove(0);
+                p.getHand().addCard(cardToDeal);
+                // Advance the index based on the game direction.
+                if (turnManager.getGameDirection() == Direction.LEFT)
+                {
+                    distributeIndex = (distributeIndex + 1) % numPlayers;
+                } else 
+                {
+                    distributeIndex = (distributeIndex - 1 + numPlayers) % numPlayers;
+                }
+            }
+            
+            // 6. As this card functions as a Wild card, let the current player choose the next color.
+            Color chosenColor = chooseNextColor(currentPlayer);
+            setChosenColor(chosenColor);
+    }
+    
+
+    @Override
+    public void applyStartingEffect(Round round) {
+        Color chosenColor = chooseNextColor(round.getTurnManager().getNext());
+        setChosenColor(chosenColor);
+    }
+
+    @Override
+    public Color getColor() {
+        return this.chosenColor != null ? this.chosenColor : super.getColor();
+    }
+
+    public Color getChosenColor() {
+        return this.chosenColor;
+    }
+
+    public void setChosenColor(Color chosenColor) {
+        this.chosenColor = chosenColor;
     }
     
     private Color chooseNextColor(Player player) 

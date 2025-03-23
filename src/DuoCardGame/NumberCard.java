@@ -25,7 +25,7 @@ public class NumberCard extends Card
       NumberCard topNumberCard = (NumberCard) topCard;
       return topNumberCard.getColor() == this.getColor() || topNumberCard.getCardValue() == this.getCardValue();
     }
-    else return false;
+    else return topCard.getColor() == this.getColor();
   }
 
   public int getCardValue() 

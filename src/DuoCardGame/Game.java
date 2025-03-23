@@ -25,7 +25,7 @@ public class Game {
     this.players = initializePlayers();
     this.deck = new Deck();
     this.scoreManager = new ScoreManager();
-    this.logger = new CSVLogger("./game.csv");
+    this.logger = new CSVLogger("./game.csv", this.players);
     this.announcer = new Announcer();
   }
 
@@ -50,7 +50,8 @@ public class Game {
     Player gameWinner = null;
     while (gameWinner == null) {
       try {
-        Round round = new Round(this.players, this.deck);
+        Deck copyDeck = new Deck(this.deck.getDeck());
+        Round round = new Round(this.players, copyDeck);
         Dealer dealer = round.getDealer();
         Card startingCard = round.getDiscardPile().getTopCard();
 

@@ -12,7 +12,6 @@ public class Round {
   private DrawPile drawPile;
   private DiscardPile discardPile;
   private Dealer dealer;
-  private Color currentColor;
   private boolean isValid;
 
   public Round() {
@@ -44,31 +43,31 @@ public class Round {
                                                       PlayerMoveIsNotValidException {
     if (this.isValid) {
       Player winner = null;
-      int turn = 0;
-      while (winner == null && turn < 109) {
+      while (winner == null) {
         if (this.drawPile.isEmpty()) {
           this.drawPile.replenishDrawPile(discardPile);
         }
 
         Card topCard = this.discardPile.getDeck().peek();
-        Player currPlayer = this.turnManager.getCurrentAndAdvance();
+        Player currPlayer = this.turnManager.getCurrentPlayer();
         PlayerMove playerMove = currPlayer.playTurn(topCard, this.drawPile);
 
         if (!playerMove.isValid()) {
           throw new PlayerMoveIsNotValidException();
         }
 
-        announcer.announceTurn(this.turnManager.getGameDirection(), playerMove, this.turnManager.getPlayers());
+        announcer.announceTurn(this.turnManager.getGameDirection(), playerMove, this.turnManager.getPlayers(), topCard);
 
         Card playedCard = playerMove.getPlayedCard();
         // player can't play a card go to next turn
         if (playedCard == null) {
+          this.turnManager.advance();
           continue;
         }
 
         if (playedCard.isActionCard()) {
           ActionCard playedActionCard = (ActionCard) playedCard;
-          playedActionCard.applyEffect(this);
+          playedActionCard.applyNormalEffect(this);
         }
 
         this.discardPile.discardCard(playedCard);
@@ -76,8 +75,8 @@ public class Round {
         if (currPlayer.isHandEmpty()) {
           winner = currPlayer;
         }
-
-        turn++;
+        
+        this.turnManager.advance();
       }
 
       return winner;
@@ -100,14 +99,6 @@ public class Round {
 
   public Dealer getDealer() {
     return this.dealer;
-  }
-
-  public Color getCurrentColor() {
-    return currentColor;
-  }
-
-  public void setCurrentColor(Color newColor) {
-    this.currentColor = newColor;
   }
 
   private String selectDealer(List<Player> players, Deck deck) throws DrawPileIsEmptyException, DeckIsEmptyException {

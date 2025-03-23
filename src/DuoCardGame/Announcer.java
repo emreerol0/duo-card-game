@@ -54,10 +54,11 @@ public class Announcer {
         String turn3 = "Game Direction: RIGHT\n" +
                        "Player3 draws card: Yellow 2";
      */
-    public void announceTurn(Direction gameDirection, PlayerMove playerMove, List<Player> players) {
+    public void announceTurn(Direction gameDirection, PlayerMove playerMove, List<Player> players, Card topCard) {
         StringBuilder sb = new StringBuilder();
     
         sb.append("Game Direction: ").append(gameDirection).append("\n");
+        sb.append("Top card ").append(topCard).append("\n");
     
         // Announce played card
         if (playerMove.isCardPlayed()) {

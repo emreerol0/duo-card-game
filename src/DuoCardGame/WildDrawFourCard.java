@@ -10,25 +10,29 @@ import Exceptions.DrawPileIsEmptyException;
 public class WildDrawFourCard extends ActionCard
 {
 
+    private Color chosenColor;
+
     // Default constructor
     public WildDrawFourCard() 
     {
         super();
+        this.chosenColor = null;
     }
     // Full constructor
     public WildDrawFourCard(Color color) 
     {
         super(color, 50, ActionCardType.WILD_DRAW_FOUR);
+        this.chosenColor = null;
     }
     // Copy constructor
     public WildDrawFourCard(WildDrawFourCard wildDrawFourCard) 
     {
         super(wildDrawFourCard);
+        this.chosenColor = wildDrawFourCard.getChosenColor();
     }
 
     @Override
-    public void applyEffect(Round round) 
-    {
+    public void applyNormalEffect(Round round) {
         // 1. Choose the next color.
         Player currentPlayer = round.getTurnManager().getCurrentPlayer(); // Hypothetical accessor.
         Hand playerHand = currentPlayer.getHand();
@@ -76,7 +80,7 @@ public class WildDrawFourCard extends ActionCard
         }
         
         // Update the current color in the game.
-        round.setCurrentColor(chosenColor);
+        setChosenColor(chosenColor);
         
         // 2. Next player draws four cards and is skipped.
         TurnManager turnManager = round.getTurnManager();
@@ -98,6 +102,24 @@ public class WildDrawFourCard extends ActionCard
             
         }
         // Skip the next player's turn.
-        turnManager.skipTurn();
-    }  
+        turnManager.advance();
+    }
+
+    // Has no starting effect
+    @Override
+    public void applyStartingEffect(Round round) {}  
+
+    @Override
+    public Color getColor() {
+        return this.chosenColor != null ? this.chosenColor : super.getColor();
+    }
+
+    public Color getChosenColor() {
+        return this.chosenColor;
+    }
+
+    public void setChosenColor(Color chosenColor) {
+        this.chosenColor = chosenColor;
+    }
+    
 }

@@ -8,40 +8,61 @@ import java.util.Random;
 public class WildCard extends ActionCard
 {
 
+    private Color chosenColor;
+
     // Default constructor
     public WildCard() 
     {
         super();
+        this.chosenColor = null;
     }
     // Full constructor
     public WildCard(Color color) 
     {
         super(color, 50, ActionCardType.WILD);
+        this.chosenColor = null;
     }
     // Copy constructor
     public WildCard(WildCard wildCard)
     {
         super(wildCard);
+        this.chosenColor = wildCard.getChosenColor();
     } 
 
     @Override
-    public void applyEffect(Round round) 
+    public void applyNormalEffect(Round round) {
+        Color chosenColor = chooseNextColor(round.getTurnManager().getCurrentPlayer());
+        setChosenColor(chosenColor);
+    }
+
+    @Override
+    public void applyStartingEffect(Round round) {
+        applyNormalEffect(round);
+    }
+
+    @Override
+    public Color getColor() {
+        return this.chosenColor != null ? this.chosenColor : super.getColor();
+    }
+
+    public Color getChosenColor() {
+        return this.chosenColor;
+    }
+
+    public void setChosenColor(Color chosenColor) {
+        this.chosenColor = chosenColor;
+    }
+
+    private Color chooseNextColor(Player player) 
     {
-        // Get the current player from the game engine.
-        Player currentPlayer = round.getTurnManager().getCurrentPlayer(); // Assumed accessor
-        
-        // Get the player's hand.
-        Hand playerHand = currentPlayer.getHand();
-        
-        // Count the frequency of each valid color (ignoring Color.NONE).
         Map<Color, Integer> colorCount = new HashMap<>();
+        // Initialize counts for all valid colors.
         for (Color color : Color.getColors()) 
         {
             colorCount.put(color, 0);
         }
-        
-        // Assumes Hand has a getCards() method that returns List<Card>
-        for (Card card : playerHand.getCards()) 
+        // Assumes that Hand has a getCards() method returning an ArrayList<Card>.
+        for (Card card : player.getHand().getCards()) 
         {
             if (card.getColor() != Color.NONE) 
             {
@@ -49,11 +70,9 @@ public class WildCard extends ActionCard
             }
         }
         
-        // Find the color(s) with the maximum count.
         int maxCount = -1;
         ArrayList<Color> topColors = new ArrayList<>();
-        for (Map.Entry<Color, Integer> entry : colorCount.entrySet()) 
-        {
+        for (Map.Entry<Color, Integer> entry : colorCount.entrySet()) {
             int count = entry.getValue();
             if (count > maxCount) 
             {
@@ -65,18 +84,15 @@ public class WildCard extends ActionCard
                 topColors.add(entry.getKey());
             }
         }
-        // If there is a tie, choose randomly.
-        Color chosenColor;
-        if (topColors.size() == 1) 
+        
+        // Return the unique top color, or choose randomly if there is a tie.
+        if (topColors.size() == 1)
         {
-            chosenColor = topColors.get(0);
+            return topColors.get(0);
         } else 
         {
             int randomIndex = new Random().nextInt(topColors.size());
-            chosenColor = topColors.get(randomIndex);
+            return topColors.get(randomIndex);
         }
-        
-        // Update the game state with the chosen color.
-        round.setCurrentColor(chosenColor);
     }
 }

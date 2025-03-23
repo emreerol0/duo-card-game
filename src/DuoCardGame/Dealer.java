@@ -68,8 +68,10 @@ public class Dealer {
 
     // Handle if it's another action card
     if (topCard instanceof ActionCard) {
-        ActionCard card = (ActionCard)topCard;
-        card.applyEffect(round);
+      ActionCard card = (ActionCard)topCard;
+      card.applyStartingEffect(round);
+    } else {
+      round.getTurnManager().advance();
     }
 
     discardStack.push(topCard);

@@ -11,8 +11,24 @@ public class CSVLogger {
 
     private String filePath;
 
-    public CSVLogger(String filePath) {
+    public CSVLogger(String filePath, List<Player> players) {
         this.filePath = filePath;
+        initCSV(filePath, players); 
+    }
+    
+    private void initCSV(String filePath, List<Player> players) {
+        try (PrintWriter pw = new PrintWriter(new FileWriter(filePath, false))) {
+            pw.print(""); // clear
+        } catch (IOException e) {
+            System.err.println("Error resetting CSV file: " + e.getMessage());
+        }
+    
+        // Auto-generate header
+        StringBuilder header = new StringBuilder("Round");
+        for (Player player : players) {
+            header.append(",").append(player.getName());
+        }
+        logHeader(header.toString());
     }
 
     /**
@@ -45,7 +61,7 @@ public class CSVLogger {
         for (int i = 0; i < players.size(); i++) {
             Player player = players.get(i);
             // if winner get its score, otherwise score is 0
-            int score = player.getName().equals(winner.getName()) ? winner.getScore() : 0;
+            int score = player.getScore();
             line.append(score);
     
             if (i < players.size() - 1) {

@@ -77,8 +77,8 @@ public class TurnManager {
     }
 
     this.currentTurn = (this.gameDirection == Direction.RIGHT) 
-                      ? ((index + 1) % size) 
-                      : ((index - 1 + size) % size); 
+                      ? ((index) % size) 
+                      : ((index + size) % size); 
   }
 
   public int getPlayerSize()   {
@@ -89,8 +89,8 @@ public class TurnManager {
     return this.isValid;
   }
 
-  public void skipTurn()   {
-    setTurn(increaseTurn(2));
+  public void advance()   {
+    setTurn(increaseTurn(1));
   }
 
   private int increaseTurn(int n)   {

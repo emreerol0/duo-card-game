@@ -21,8 +21,13 @@ public class SkipCard extends ActionCard
   }
 
   @Override
-  public void applyEffect(Round round) 
-  {
-    round.getTurnManager().skipTurn();
+  public void applyNormalEffect(Round round) {
+    round.getTurnManager().advance();
+  }
+
+  @Override
+  public void applyStartingEffect(Round round) {
+    applyNormalEffect(round);
+    round.getTurnManager().advance();
   }
 }

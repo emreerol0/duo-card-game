@@ -32,7 +32,8 @@ public abstract class ActionCard extends Card
     return type;
   } 
   //Abstract Methods  
-  public abstract void applyEffect(Round round);
+  public abstract void applyNormalEffect(Round round);
+  public abstract void applyStartingEffect(Round round);
 
   //Methods 
   @Override
@@ -43,7 +44,7 @@ public abstract class ActionCard extends Card
       ActionCard actionCard = (ActionCard) topCard;
       return actionCard.getColor() == this.getColor() || actionCard.getType() == this.getType() || this.getType() == ActionCardType.SHUFFLE_HANDS;
     }
-    else return false;
+    else return topCard.getColor() == this.getColor();
   }
 
   public boolean isWild() 
