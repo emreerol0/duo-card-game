@@ -1,6 +1,7 @@
 package DuoCardGame;
 
-public class ReverseCard extends ActionCard{
+public class ReverseCard extends ActionCard
+{
 
   // Default constructor
   public ReverseCard() {
@@ -21,7 +22,4 @@ public class ReverseCard extends ActionCard{
   {
     round.getTurnManager().reverseDirection();
   }
-
-
-  
 }

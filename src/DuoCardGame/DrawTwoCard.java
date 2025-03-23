@@ -2,7 +2,8 @@ package DuoCardGame;
 
 import Exceptions.DrawPileIsEmptyException;
 
-public class DrawTwoCard extends ActionCard{
+public class DrawTwoCard extends ActionCard
+{
   
   // Default constructor
   public DrawTwoCard() 

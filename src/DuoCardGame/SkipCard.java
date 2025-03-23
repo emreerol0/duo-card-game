@@ -1,7 +1,7 @@
 package DuoCardGame;
 
-public class SkipCard extends ActionCard{
-
+public class SkipCard extends ActionCard
+{
   // Default constructor
   public SkipCard() 
   {
@@ -25,5 +25,4 @@ public class SkipCard extends ActionCard{
   {
     round.getTurnManager().skipTurn();
   }
-    
 }

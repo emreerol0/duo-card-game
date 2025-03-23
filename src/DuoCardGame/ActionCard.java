@@ -1,6 +1,7 @@
 package DuoCardGame;
 
-public abstract class ActionCard extends Card{
+public abstract class ActionCard extends Card
+{
 
   private final ActionCardType type;
 
@@ -30,11 +31,6 @@ public abstract class ActionCard extends Card{
   {
     return type;
   } 
-
-  public void setActionCardType(ActionCardType type) 
-  {
-    this.type = type;
-  }
   //Abstract Methods  
   public abstract void applyEffect(Round round);
 
@@ -42,16 +38,23 @@ public abstract class ActionCard extends Card{
   @Override
   public boolean isPlayable(Card topCard)
   {
-    if (topCard instanceof ActionCard) {
+    if (isActionCard(topCard)) 
+    {
       ActionCard actionCard = (ActionCard) topCard;
       return actionCard.getColor() == this.getColor() || actionCard.getType() == this.getType() || this.getType() == ActionCardType.SHUFFLE_HANDS;
     }
     else return false;
   }
 
-  public boolean isWild() {
+  public boolean isWild() 
+  {
     return this.getType() == ActionCardType.WILD ||
            this.getType() == ActionCardType.WILD_DRAW_FOUR ||
            this.getType() == ActionCardType.SHUFFLE_HANDS;
+  }
+
+  private Boolean isActionCard(Card card) 
+  {
+    return card instanceof ActionCard;
   }
 }

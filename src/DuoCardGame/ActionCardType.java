@@ -1,5 +1,6 @@
 package DuoCardGame;
 
+<<<<<<< HEAD
 public enum ActionCardType {
     DRAW_TWO("Next player draws two cards"),
     REVERSE("Reverses game direction"),
@@ -18,4 +19,9 @@ public enum ActionCardType {
     public String getEffect() {
         return effect;
     }
+=======
+public enum ActionCardType 
+{
+    DRAW_TWO, REVERSE, SKIP, WILD, WILD_DRAW_FOUR, SHUFFLE_HANDS, DEFAULT
+>>>>>>> ac203b9 (player altı bir takım değişiklikler)
 }

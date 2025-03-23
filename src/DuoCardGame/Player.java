@@ -9,10 +9,7 @@ public class Player
   private String name;
   private Hand hand;
   private Integer score;
-  private Boolean isValidPlayer = false; // isValidPlayer is not used in the code, so it should be removed
-
-  // skorun playerda durmasına gerek olmayabilir bence direkt ScoreManager ele göre kendi de hesaplayabilir
-
+  private Boolean isValidPlayer = false; 
 
   //Default Constructor
   public Player() 
@@ -77,9 +74,10 @@ public class Player
   }
 
   //Methods
-  public void drawCard(Card card) 
+  public void drawCard(Card card) // bu ve alttaki eğer randomize eklemezsek tek private method eklenebilir
   {
-    if (!card.getIsCardValid()) {
+    if (!card.getIsCardValid()) 
+    {
       throw new IllegalArgumentException("Card is not valid");
     }
       hand.addCard(card);
@@ -87,7 +85,8 @@ public class Player
 
   public void drawRandomCard(Card card) 
   {
-    if (!card.getIsCardValid()) {
+    if (!card.getIsCardValid()) 
+    {
       throw new IllegalArgumentException("Card is not valid");
     }
       hand.addCard(card);
@@ -98,7 +97,7 @@ public class Player
     return hand.isEmpty();
   }
 
-  public Card playCard(Card topCard, DrawPile drawPile) 
+  public PlayerMove playTurn(Card topCard, DrawPile drawPile) 
   {
     if (!topCard.getIsCardValid()) 
     {
@@ -107,38 +106,52 @@ public class Player
     
     ArrayList<Card> playableCards = hand.getPlayableCards(topCard);
 
-    if (playableCards.isEmpty()) {
-      return handleDrawCard(topCard, drawPile);
-  }
+    Card drawnCard = null;
+
+    if (playableCards.isEmpty()) 
+    {
+      drawnCard = handleDrawCard(topCard, drawPile);
+    }
+    
+    playableCards = hand.getPlayableCards(topCard);
+
+    if (playableCards.isEmpty()) 
+    {
+      return new PlayerMove(this, null, drawnCard);
+    }
 
     Card cardToPlay = selectCardToPlay(topCard, playableCards);
     hand.remove(cardToPlay);
-    return cardToPlay;
-}
 
-private Card handleDrawCard(Card topCard, DrawPile drawPile) {
-  try {
-      Card drawnCard = drawPile.drawCard();
-      if (!drawnCard.getIsCardValid()) 
-      {
-          throw new IllegalArgumentException("Drawn card is not valid");
-      }
-      if (drawnCard.isPlayable(topCard)) 
-      {
-          return drawnCard;
-      } else 
-      {
-          hand.addCard(drawnCard);
-          return null;
-      }
-  } catch (DrawPileIsEmptyException e) 
-  {
-      throw new IllegalStateException("Draw pile is empty, cannot draw a card", e);
+    return new PlayerMove(this, cardToPlay, drawnCard);
   }
-}
 
-private Card selectCardToPlay(Card topCard, ArrayList<Card> playableCards) {
+  private Card handleDrawCard(Card topCard, DrawPile drawPile) 
+  {
+    try 
+    {
+        Card drawnCard = drawPile.drawCard();
+        if (!drawnCard.getIsCardValid()) 
+        {
+            throw new IllegalArgumentException("Drawn card is not valid");
+        }
+        if (drawnCard.isPlayable(topCard)) 
+        {
+          hand.addCard(drawnCard);
+          return drawnCard;
+        } else 
+        {
+            hand.addCard(drawnCard);
+            return null;
+        }
+    } catch (DrawPileIsEmptyException e) 
+    {
+        throw new IllegalStateException("Draw pile is empty, cannot draw a card", e);
+    }
+  }
 
+  private Card selectCardToPlay(Card topCard, ArrayList<Card> playableCards) 
+  {
     ArrayList<Card> colorMatch = new ArrayList<>();
     ArrayList<Card> valueMatch = new ArrayList<>();
     ArrayList<Card> wildCards = new ArrayList<>();
@@ -146,7 +159,7 @@ private Card selectCardToPlay(Card topCard, ArrayList<Card> playableCards) {
     // Categorize playable cards
     for (Card card : playableCards) 
     {
-        if (card instanceof ActionCard) 
+        if (isActionCard(card)) 
         {
         ActionCard actionCard = (ActionCard) card;
 
@@ -154,13 +167,14 @@ private Card selectCardToPlay(Card topCard, ArrayList<Card> playableCards) {
         {
             wildCards.add(card);
         } 
-      }else 
+      }
+      else 
         {
             if (card.getColor().equals(topCard.getColor())) 
             {
                 colorMatch.add(card);
             }
-            if (topCard instanceof NumberCard && card instanceof NumberCard) 
+            if (isNumberCard(topCard) && isNumberCard(card)) 
             {
                 NumberCard topNumber = (NumberCard) topCard;
                 NumberCard currentNumber = (NumberCard) card;
@@ -168,7 +182,7 @@ private Card selectCardToPlay(Card topCard, ArrayList<Card> playableCards) {
                 {
                     valueMatch.add(card);
                 }
-            } else if (topCard instanceof ActionCard && card instanceof ActionCard) 
+            } else if (isActionCard(topCard) && isActionCard(card)) 
             {
                 ActionCard topAction = (ActionCard) topCard;
                 ActionCard currentAction = (ActionCard) card;
@@ -201,10 +215,10 @@ private Card selectCardToPlay(Card topCard, ArrayList<Card> playableCards) {
         default:
             return null;
     }
-}
+  }
 
-private Card getHighestScoreCard(ArrayList<Card> cards) 
-{
+  private Card getHighestScoreCard(ArrayList<Card> cards) 
+  {
     Card highest = cards.get(0);
     for (Card card : cards) {
         if (card.getCardScore() > highest.getCardScore()) {
@@ -212,12 +226,22 @@ private Card getHighestScoreCard(ArrayList<Card> cards)
         }
     }
     return highest;
-}
+  }
 
-private Card getRandomCard(ArrayList<Card> cards) 
-{
+  private Card getRandomCard(ArrayList<Card> cards) 
+  {
     int randomIndex = (int) (Math.random() * cards.size());
     return cards.get(randomIndex);
-}
+  }
+
+  private Boolean isActionCard(Card card)  
+  {
+    return card instanceof ActionCard;
+  }
+
+  private Boolean isNumberCard(Card card) 
+  {
+    return card instanceof NumberCard;
+  }
 
 }

@@ -3,7 +3,8 @@ package DuoCardGame;
 import java.util.ArrayList;
 import java.util.stream.Collectors;
 
-public class Hand {
+public class Hand 
+{
     private ArrayList<Card> cards;  
     private Boolean isValidHand = false; // isValidHand is not used in the code, so it should be removed
 
