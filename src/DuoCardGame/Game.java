@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+import Exceptions.DeckIsEmptyException;
 import Exceptions.DiscardPileIsEmptyException;
 import Exceptions.DrawPileIsEmptyException;
 import Exceptions.PlayerMoveIsNotValidException;
@@ -65,7 +66,8 @@ public class Game {
       } catch (RoundObjectIsNotValidException 
               | DrawPileIsEmptyException 
               | DiscardPileIsEmptyException
-              | PlayerMoveIsNotValidException e) {
+              | PlayerMoveIsNotValidException
+              | DeckIsEmptyException e) {
         e.printStackTrace();
       }
     }

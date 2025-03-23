@@ -2,11 +2,14 @@ package DuoCardGame;
 
 import java.util.Stack;
 
+import Exceptions.DeckIsEmptyException;
+import Exceptions.DrawPileIsEmptyException;
 import Exceptions.EmptyDeckException;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Random;
 
 public class Deck {
     private Stack<Card> deck;
@@ -119,4 +122,17 @@ public class Deck {
     public int size() {
         return deck.size();
     }
+
+    public Card drawRandomCard() throws DeckIsEmptyException {
+        if (isEmpty()) {
+            throw new DeckIsEmptyException("Deck is empty. Cannot draw a card.");
+        }
+        
+        Stack<Card> deck = getDeck();
+        Random random = new Random();
+        int randomNumber = random.nextInt(getDeck().size());
+
+        return deck.remove(randomNumber);
+    }
+
 }

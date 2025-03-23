@@ -32,4 +32,11 @@ public class NumberCard extends Card
   {
     return cardValue;
   }
+
+  @Override
+  public String toString() {
+    return this.getColor().getName() + " " + this.cardValue;
+  }
+
+  
 }

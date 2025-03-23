@@ -52,4 +52,9 @@ public abstract class ActionCard extends Card
            this.getType() == ActionCardType.WILD_DRAW_FOUR ||
            this.getType() == ActionCardType.SHUFFLE_HANDS;
   }
+
+  @Override
+  public String toString() {
+    return this.getColor().getName() + " " + this.getType().getName();
+  }
 }

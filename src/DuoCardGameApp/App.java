@@ -1,10 +1,10 @@
 package DuoCardGameApp;
 
-import Logging.CSVLogger;
+import DuoCardGame.Game;
 
 public class App {
     public static void main(String[] args) throws Exception {
-        CSVLogger logger = new CSVLogger("./test.csv", 2);
-        System.out.println("Test");
+        Game game = new Game();
+        game.startGame();
     }
 }

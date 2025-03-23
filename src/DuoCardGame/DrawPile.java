@@ -36,18 +36,6 @@ public class DrawPile extends Deck {
         return getDeck().pop();
     }
 
-    public Card drawRandomCard() throws DrawPileIsEmptyException {
-        if (isEmpty()) {
-            throw new DrawPileIsEmptyException("Draw pile is empty. Cannot draw a card.");
-        }
-        
-        Stack<Card> deck = getDeck();
-        Random random = new Random();
-        int randomNumber = random.nextInt(getDeck().size());
-
-        return deck.remove(randomNumber);
-    }
-
     /**
      * Replenishes the draw pile using cards from the discard pile, leaving the top card intact.
      *

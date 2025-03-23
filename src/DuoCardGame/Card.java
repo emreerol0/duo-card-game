@@ -42,9 +42,6 @@ public abstract class Card {
       return isCardValid;
   }
 
-  //Abstract Methods
-  public abstract boolean isPlayable(Card topCard);
-
   public Boolean isNumberCard() 
   {
     return this instanceof NumberCard;
@@ -54,4 +51,7 @@ public abstract class Card {
   {
     return this instanceof ActionCard;
   }
+
+  //Abstract Methods
+  public abstract boolean isPlayable(Card topCard);
 }

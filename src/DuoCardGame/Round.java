@@ -2,6 +2,7 @@ package DuoCardGame;
 
 import java.util.List;
 
+import Exceptions.DeckIsEmptyException;
 import Exceptions.DrawPileIsEmptyException;
 import Exceptions.PlayerMoveIsNotValidException;
 import Exceptions.RoundObjectIsNotValidException;
@@ -22,11 +23,12 @@ public class Round {
     this.isValid = this.checkIsValid();
   }
 
-  public Round(List<Player> players, Deck deck) throws DrawPileIsEmptyException {
+  public Round(List<Player> players, Deck deck) throws DrawPileIsEmptyException, DeckIsEmptyException {
     // create the turn manager;
     this.turnManager = new TurnManager(players);
     // decide dealer
-    this.dealer.setName(selectDealer(players));
+    this.dealer = new Dealer();
+    this.dealer.setName(selectDealer(players, deck));
     // decicde starting player
     turnManager.initStartingTurn(dealer);
     // shuffle and deal
@@ -102,12 +104,12 @@ public class Round {
     this.currentColor = newColor;
   }
 
-  private String selectDealer(List<Player> players) throws DrawPileIsEmptyException {
+  private String selectDealer(List<Player> players, Deck deck) throws DrawPileIsEmptyException, DeckIsEmptyException {
     String playerWithHighestCard = players.get(0).getName();
     int highestCardScore = 0;
 
     for (Player player: players) {
-      Card card = this.drawPile.drawRandomCard();
+      Card card = deck.drawRandomCard();
       int score = card.getCardScore();
       if (score > highestCardScore) {
         playerWithHighestCard = player.getName();

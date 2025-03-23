@@ -2,17 +2,28 @@ package DuoCardGame;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public enum Color {
-  BLUE,
-  GREEN,
-  RED,
-  YELLOW,
-  NONE;
+  BLUE("Blue"),
+  GREEN("Green"),
+  RED("Red"),
+  YELLOW("Yellow"),
+  NONE("");
+
+  private final String name;
+
+  Color(String name) {
+    this.name = name;
+  }
 
   public static List<Color> getColors() {
     return Arrays.stream(Color.values())
                  .filter(color -> color != NONE)
-                 .toList();
+                 .collect(Collectors.toList());
+  }
+
+  public String getName() {
+    return this.name;
   }
 }

@@ -37,7 +37,7 @@ public class Dealer {
     Stack<Card> cards = deck.shuffle();
     
     while (cardsToDeal > 0) {
-      Player currPlayer = turnManager.getNext();
+      Player currPlayer = turnManager.getCurrentAndAdvance();
       currPlayer.drawCard(cards.pop());
       cardsToDeal--;
     }
