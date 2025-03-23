@@ -54,12 +54,21 @@ public class Announcer {
         String turn3 = "Game Direction: RIGHT\n" +
                        "Player3 draws card: Yellow 2";
      */
-    public void announceTurn(Direction gameDirection, PlayerMove playerMove, List<Player> players, Card topCard) {
+    public void announceTurn(Direction gameDirection, PlayerMove playerMove, 
+                            List<Player> players, Card topCard, String effect) {
         StringBuilder sb = new StringBuilder();
     
         sb.append("Game Direction: ").append(gameDirection).append("\n");
         sb.append("Top card ").append(topCard).append("\n");
-    
+        
+        // Announce drawn card (if not played)
+        if (playerMove.isCardDrawn()) {
+            sb.append(playerMove.getPlayer().getName())
+              .append(" drew ")
+              .append(playerMove.getDrawnCard())
+              .append("\n");
+        }
+
         // Announce played card
         if (playerMove.isCardPlayed()) {
             sb.append(playerMove.getPlayer().getName())
@@ -67,21 +76,8 @@ public class Announcer {
               .append(playerMove.getPlayedCard());
     
             if (playerMove.isActionCardPlayed()) {
-                ActionCard actionCard = (ActionCard) playerMove.getPlayedCard();
-                sb.append(" (Effect: ")
-                  .append(actionCard.getType().getEffect())
-                  .append(")");
-            }
-    
-            sb.append("\n");
-        }
-    
-        // Announce drawn card (if not played)
-        if (playerMove.isCardDrawn()) {
-            sb.append(playerMove.getPlayer().getName())
-              .append(" drew ")
-              .append(playerMove.getDrawnCard())
-              .append("\n");
+                sb.append(effect).append("\n");
+            } 
         }
 
         for (Player player : players) {

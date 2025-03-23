@@ -32,8 +32,8 @@ public abstract class ActionCard extends Card
     return type;
   } 
   //Abstract Methods  
-  public abstract void applyNormalEffect(Round round);
-  public abstract void applyStartingEffect(Round round);
+  public abstract String applyNormalEffect(Round round);
+  public abstract String applyStartingEffect(Round round);
 
   //Methods 
   @Override
@@ -56,6 +56,6 @@ public abstract class ActionCard extends Card
 
   @Override
   public String toString() {
-    return this.getColor().getName() + " " + this.getType().getName();
+    return super.getColor().getName() + " " + this.getType().getName();
   }
 }

@@ -57,21 +57,22 @@ public class Round {
           throw new PlayerMoveIsNotValidException();
         }
 
-        announcer.announceTurn(this.turnManager.getGameDirection(), playerMove, this.turnManager.getPlayers(), topCard);
-
+        String effect = "";
         Card playedCard = playerMove.getPlayedCard();
-        // player can't play a card go to next turn
-        if (playedCard == null) {
-          this.turnManager.advance();
-          continue;
+        
+        // if a card is played
+        if (playedCard != null) {
+          // if the played card is an action card apply the effect
+          if (playedCard.isActionCard()) {
+            ActionCard playedActionCard = (ActionCard) playedCard;
+            effect = playedActionCard.applyNormalEffect(this);
+          }
+          
+          // add played card to the discard pile
+          this.discardPile.discardCard(playedCard);
         }
 
-        if (playedCard.isActionCard()) {
-          ActionCard playedActionCard = (ActionCard) playedCard;
-          playedActionCard.applyNormalEffect(this);
-        }
-
-        this.discardPile.discardCard(playedCard);
+        announcer.announceTurn(this.turnManager.getGameDirection(), playerMove, this.turnManager.getPlayers(), topCard, effect);
 
         if (currPlayer.isHandEmpty()) {
           winner = currPlayer;
@@ -80,6 +81,8 @@ public class Round {
         this.turnManager.advance();
       }
 
+      this.endRound();
+      
       return winner;
     } else {
       throw new RoundObjectIsNotValidException();
@@ -100,6 +103,13 @@ public class Round {
 
   public Dealer getDealer() {
     return this.dealer;
+  }
+
+  private void endRound() {
+    // after each round reset the hands of the players
+    for (Player player: this.turnManager.getPlayers()) {
+      player.getHand().removeAllCards();
+    }
   }
 
   private String selectDealer(List<Player> players, Deck deck) throws DrawPileIsEmptyException, DeckIsEmptyException {

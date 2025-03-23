@@ -21,13 +21,16 @@ public class SkipCard extends ActionCard
   }
 
   @Override
-  public void applyNormalEffect(Round round) {
+  public String applyNormalEffect(Round round) {
     round.getTurnManager().advance();
+    Player currentPlayer = round.getTurnManager().getCurrentPlayer();
+    return currentPlayer.getName() + "'s turn is skipped.";
   }
 
   @Override
-  public void applyStartingEffect(Round round) {
-    applyNormalEffect(round);
+  public String applyStartingEffect(Round round) {
+    String res = applyNormalEffect(round);
     round.getTurnManager().advance();
+    return res;
   }
 }

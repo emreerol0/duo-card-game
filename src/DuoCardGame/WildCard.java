@@ -30,14 +30,16 @@ public class WildCard extends ActionCard
     } 
 
     @Override
-    public void applyNormalEffect(Round round) {
+    public String applyNormalEffect(Round round) {
         Color chosenColor = chooseNextColor(round.getTurnManager().getCurrentPlayer());
         setChosenColor(chosenColor);
+        return "New selected color: " + chosenColor.getName();
     }
 
     @Override
-    public void applyStartingEffect(Round round) {
-        applyNormalEffect(round);
+    public String applyStartingEffect(Round round) {
+        round.getTurnManager().advance();
+        return applyNormalEffect(round);
     }
 
     @Override

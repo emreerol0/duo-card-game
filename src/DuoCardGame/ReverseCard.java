@@ -18,13 +18,14 @@ public class ReverseCard extends ActionCard
   }
 
   @Override
-  public void applyNormalEffect(Round round) {
+  public String applyNormalEffect(Round round) {
     round.getTurnManager().reverseDirection();
+    return "Direction is reversed.";
   }
 
   @Override
-  public void applyStartingEffect(Round round) {
+  public String applyStartingEffect(Round round) {
     round.getTurnManager().advance();
-    applyNormalEffect(round);
+    return applyNormalEffect(round);
   }
 }

@@ -23,31 +23,43 @@ public class DrawTwoCard extends ActionCard
   }
 
   @Override
-  public void applyNormalEffect(Round round) {
-    Player nextPlayer = round.getTurnManager().getNext();
+  public String applyNormalEffect(Round round) {
+    StringBuilder sb = new StringBuilder();
+
     try 
     {   
+        Player nextPlayer = round.getTurnManager().getNext();
+        sb.append(nextPlayer.getName()).append(" drew two cards: ");
+
         DrawPile drawPile = round.getDrawPile();
-        
         for (int i=0; i<2; i++) {
           if (drawPile.isEmpty()) {
             drawPile.replenishDrawPile(round.getDiscardPile());
           }
-
-          nextPlayer.getHand().addCard(drawPile.drawCard());
+          
+          Card card = drawPile.drawCard();
+          nextPlayer.getHand().addCard(card);
+          sb.append(card);
+          
+          if (i != 1) {
+            sb.append(", ");
+          }
         }
 
         round.getTurnManager().advance();
+
     } catch (DrawPileIsEmptyException e) 
     {
         System.err.println("Draw pile is empty. Cannot draw cards: " + e.getMessage());
     }
+
+    return sb.toString();
   }
 
   @Override
-  public void applyStartingEffect(Round round) {
+  public String applyStartingEffect(Round round) {
     round.getTurnManager().advance();
-    applyNormalEffect(round);
+    return applyNormalEffect(round);
   }
   
 }

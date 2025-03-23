@@ -32,7 +32,8 @@ public class WildDrawFourCard extends ActionCard
     }
 
     @Override
-    public void applyNormalEffect(Round round) {
+    public String applyNormalEffect(Round round) {
+        StringBuilder sb = new StringBuilder();
         // 1. Choose the next color.
         Player currentPlayer = round.getTurnManager().getCurrentPlayer(); // Hypothetical accessor.
         Hand playerHand = currentPlayer.getHand();
@@ -86,28 +87,39 @@ public class WildDrawFourCard extends ActionCard
         TurnManager turnManager = round.getTurnManager();
         DrawPile drawPile = round.getDrawPile();  // Hypothetical accessor.
         Player nextPlayer = turnManager.getNext();
+        sb.append(nextPlayer.getName()).append(" drew: ");
         for (int i = 0; i < 4; i++)
-         {
+        {
             Card drawnCard;
             try 
             {
                 drawnCard = drawPile.drawCard();
                 nextPlayer.getHand().addCard(drawnCard);
+                
+                sb.append(drawnCard);
+                if (i < 3) {
+                    sb.append(", ");
+                }
             } catch (DrawPileIsEmptyException e) 
             {
 
                 System.err.println("Draw pile is empty. Cannot draw cards: " + e.getMessage());
             }
-            // You might wish to validate the drawn card if needed.
-            
         }
+
+        sb.append("New color: ").append(chosenColor.getName());
+
         // Skip the next player's turn.
         turnManager.advance();
+
+        return sb.toString();
     }
 
     // Has no starting effect
     @Override
-    public void applyStartingEffect(Round round) {}  
+    public String applyStartingEffect(Round round) {
+        return "Game can't start with Wild Draw Four. The card will be placed back and a new card will be drawn.";
+    }  
 
     @Override
     public Color getColor() {

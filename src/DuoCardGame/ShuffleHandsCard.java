@@ -31,7 +31,9 @@ public class ShuffleHandsCard extends ActionCard {
     }
 
     @Override
-    public void applyNormalEffect(Round round) {
+    public String applyNormalEffect(Round round) {
+            StringBuilder sb = new StringBuilder();
+            sb.append("All cards are gathered in the shuffle pile.");
             // 1. Get all players from the game engine.
             List<Player> players = round.getTurnManager().getPlayers(); // Assumed accessor
             
@@ -46,6 +48,7 @@ public class ShuffleHandsCard extends ActionCard {
             
             // 3. The current player shuffles the pile.
             Player currentPlayer = round.getTurnManager().getCurrentPlayer();
+            sb.append(currentPlayer.getName()).append(" redistributes the cards.");
             Collections.shuffle(shufflePile);
             
             // 4. Determine redistribution order using the TurnManager.
@@ -85,13 +88,17 @@ public class ShuffleHandsCard extends ActionCard {
             // 6. As this card functions as a Wild card, let the current player choose the next color.
             Color chosenColor = chooseNextColor(currentPlayer);
             setChosenColor(chosenColor);
+            sb.append("New color: ").append(chosenColor.getName());
+
+            return sb.toString();
     }
     
 
     @Override
-    public void applyStartingEffect(Round round) {
+    public String applyStartingEffect(Round round) {
         Color chosenColor = chooseNextColor(round.getTurnManager().getNext());
         setChosenColor(chosenColor);
+        return "New color: " + chosenColor.getName();
     }
 
     @Override
