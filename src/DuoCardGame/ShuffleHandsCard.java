@@ -98,6 +98,7 @@ public class ShuffleHandsCard extends ActionCard {
     public String applyStartingEffect(Round round) {
         Color chosenColor = chooseNextColor(round.getTurnManager().getNext());
         setChosenColor(chosenColor);
+        round.getTurnManager().advance();
         return "New color: " + chosenColor.getName();
     }
 
