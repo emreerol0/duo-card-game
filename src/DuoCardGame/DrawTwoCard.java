@@ -58,8 +58,9 @@ public class DrawTwoCard extends ActionCard
 
   @Override
   public String applyStartingEffect(Round round) {
+    String res = applyNormalEffect(round);
     round.getTurnManager().advance();
-    return applyNormalEffect(round);
+    return res;
   }
   
 }

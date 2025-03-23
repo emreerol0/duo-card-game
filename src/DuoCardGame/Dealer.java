@@ -67,7 +67,7 @@ public class Dealer {
     } while (topCard == null);
 
     // Handle if it's another action card
-    if (topCard instanceof ActionCard) {
+    if (topCard.isActionCard()) {
       ActionCard card = (ActionCard)topCard;
       card.applyStartingEffect(round);
     } else {
