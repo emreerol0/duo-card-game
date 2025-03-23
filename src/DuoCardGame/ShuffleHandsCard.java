@@ -3,6 +3,7 @@ package DuoCardGame;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
@@ -28,7 +29,7 @@ public class ShuffleHandsCard extends ActionCard{
       public void applyEffect(Round round) 
       {
         // 1. Get all players from the game engine.
-        ArrayList<Player> players = round.getTurnManager().getPlayers(); // Assumed accessor
+        List<Player> players = round.getTurnManager().getPlayers(); // Assumed accessor
         
         // 2. Collect all cards from every player's hand into a Shuffle Pile.
         ArrayList<Card> shufflePile = new ArrayList<>();
@@ -40,12 +41,12 @@ public class ShuffleHandsCard extends ActionCard{
         }
         
         // 3. The current player shuffles the pile.
-        Player currentPlayer = round.getCurrentPlayer();
+        Player currentPlayer = round.getTurnManager().getCurrentPlayer();
         Collections.shuffle(shufflePile);
         
         // 4. Determine redistribution order using the TurnManager.
         TurnManager turnManager = round.getTurnManager();
-        int numPlayers = turnManager.size();
+        int numPlayers = turnManager.getPlayerSize();
         
         // Find the index of the current player in the players list.
         int currentIndex = players.indexOf(currentPlayer);

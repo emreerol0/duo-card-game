@@ -20,7 +20,7 @@ public class NumberCard extends Card
   @Override
   public boolean isPlayable(Card topCard) 
   {
-    if (isNumberCard(topCard)) 
+    if (topCard.isNumberCard()) 
     {
       NumberCard topNumberCard = (NumberCard) topCard;
       return topNumberCard.getColor() == this.getColor() || topNumberCard.getCardValue() == this.getCardValue();
@@ -31,10 +31,5 @@ public class NumberCard extends Card
   public int getCardValue() 
   {
     return cardValue;
-  }
-
-  private Boolean isNumberCard(Card card) 
-  {
-    return card instanceof NumberCard;
   }
 }

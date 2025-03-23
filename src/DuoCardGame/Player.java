@@ -159,7 +159,7 @@ public class Player
     // Categorize playable cards
     for (Card card : playableCards) 
     {
-        if (isActionCard(card)) 
+        if (card.isActionCard()) 
         {
         ActionCard actionCard = (ActionCard) card;
 
@@ -174,7 +174,7 @@ public class Player
             {
                 colorMatch.add(card);
             }
-            if (isNumberCard(topCard) && isNumberCard(card)) 
+            if (topCard.isNumberCard() && card.isNumberCard()) 
             {
                 NumberCard topNumber = (NumberCard) topCard;
                 NumberCard currentNumber = (NumberCard) card;
@@ -182,7 +182,7 @@ public class Player
                 {
                     valueMatch.add(card);
                 }
-            } else if (isActionCard(topCard) && isActionCard(card)) 
+            } else if (topCard.isActionCard() && card.isActionCard()) 
             {
                 ActionCard topAction = (ActionCard) topCard;
                 ActionCard currentAction = (ActionCard) card;
@@ -232,16 +232,6 @@ public class Player
   {
     int randomIndex = (int) (Math.random() * cards.size());
     return cards.get(randomIndex);
-  }
-
-  private Boolean isActionCard(Card card)  
-  {
-    return card instanceof ActionCard;
-  }
-
-  private Boolean isNumberCard(Card card) 
-  {
-    return card instanceof NumberCard;
   }
 
 }

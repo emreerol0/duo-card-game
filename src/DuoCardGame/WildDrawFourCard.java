@@ -5,6 +5,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
 
+import Exceptions.DrawPileIsEmptyException;
+
 public class WildDrawFourCard extends ActionCard
 {
 
@@ -28,7 +30,7 @@ public class WildDrawFourCard extends ActionCard
     public void applyEffect(Round round) 
     {
         // 1. Choose the next color.
-        Player currentPlayer = round.getCurrentPlayer(); // Hypothetical accessor.
+        Player currentPlayer = round.getTurnManager().getCurrentPlayer(); // Hypothetical accessor.
         Hand playerHand = currentPlayer.getHand();
         
         // Count occurrences of each valid color.
@@ -82,9 +84,18 @@ public class WildDrawFourCard extends ActionCard
         Player nextPlayer = turnManager.getNext();
         for (int i = 0; i < 4; i++)
          {
-            Card drawnCard = drawPile.drawCard();
+            Card drawnCard;
+            try 
+            {
+                drawnCard = drawPile.drawCard();
+                nextPlayer.getHand().addCard(drawnCard);
+            } catch (DrawPileIsEmptyException e) 
+            {
+
+                System.err.println("Draw pile is empty. Cannot draw cards: " + e.getMessage());
+            }
             // You might wish to validate the drawn card if needed.
-            nextPlayer.getHand().addCard(drawnCard);
+            
         }
         // Skip the next player's turn.
         turnManager.skipTurn();

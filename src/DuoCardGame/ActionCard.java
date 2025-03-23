@@ -38,7 +38,7 @@ public abstract class ActionCard extends Card
   @Override
   public boolean isPlayable(Card topCard)
   {
-    if (isActionCard(topCard)) 
+    if (topCard.isActionCard()) 
     {
       ActionCard actionCard = (ActionCard) topCard;
       return actionCard.getColor() == this.getColor() || actionCard.getType() == this.getType() || this.getType() == ActionCardType.SHUFFLE_HANDS;
@@ -51,10 +51,5 @@ public abstract class ActionCard extends Card
     return this.getType() == ActionCardType.WILD ||
            this.getType() == ActionCardType.WILD_DRAW_FOUR ||
            this.getType() == ActionCardType.SHUFFLE_HANDS;
-  }
-
-  private Boolean isActionCard(Card card) 
-  {
-    return card instanceof ActionCard;
   }
 }

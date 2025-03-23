@@ -28,7 +28,7 @@ public class WildCard extends ActionCard
     public void applyEffect(Round round) 
     {
         // Get the current player from the game engine.
-        Player currentPlayer = round.getCurrentPlayer(); // Assumed accessor
+        Player currentPlayer = round.getTurnManager().getCurrentPlayer(); // Assumed accessor
         
         // Get the player's hand.
         Hand playerHand = currentPlayer.getHand();
