@@ -54,7 +54,7 @@ public class Announcer {
         String turn3 = "Game Direction: RIGHT\n" +
                        "Player3 draws card: Yellow 2";
      */
-    public void announceTurn(Direction gameDirection, PlayerMove playerMove) {
+    public void announceTurn(Direction gameDirection, PlayerMove playerMove, List<Player> players) {
         StringBuilder sb = new StringBuilder();
     
         sb.append("Game Direction: ").append(gameDirection).append("\n");
@@ -81,6 +81,10 @@ public class Announcer {
               .append(" drew ")
               .append(playerMove.getDrawnCard())
               .append("\n");
+        }
+
+        for (Player player : players) {
+            sb.append(player.getName()).append(": ").append(player.getHand().getCards()).append("\n");
         }
     
         System.out.println("--- Turn Info ---");

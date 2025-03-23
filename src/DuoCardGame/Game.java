@@ -58,7 +58,8 @@ public class Game {
         Player winner = round.playRound(this.announcer);
         this.announcer.announceRoundEnd(roundCount, winner);
 
-        this.scoreManager.calculateRoundScore(winner, players);
+        int roundScore = this.scoreManager.calculateRoundScore(winner, players);
+        this.scoreManager.updatePlayerScore(winner, roundScore);
         this.logger.logRoundStatus(roundCount, players, winner);
 
         gameWinner = this.scoreManager.isGameOver(players);

@@ -43,9 +43,13 @@ public class Round {
                                                       DrawPileIsEmptyException, 
                                                       PlayerMoveIsNotValidException {
     if (this.isValid) {
-      
       Player winner = null;
-      while (winner == null) {
+      int turn = 0;
+      while (winner == null && turn < 109) {
+        if (this.drawPile.isEmpty()) {
+          this.drawPile.replenishDrawPile(discardPile);
+        }
+
         Card topCard = this.discardPile.getDeck().peek();
         Player currPlayer = this.turnManager.getCurrentAndAdvance();
         PlayerMove playerMove = currPlayer.playTurn(topCard, this.drawPile);
@@ -54,7 +58,7 @@ public class Round {
           throw new PlayerMoveIsNotValidException();
         }
 
-        announcer.announceTurn(this.turnManager.getGameDirection(), playerMove);
+        announcer.announceTurn(this.turnManager.getGameDirection(), playerMove, this.turnManager.getPlayers());
 
         Card playedCard = playerMove.getPlayedCard();
         // player can't play a card go to next turn
@@ -72,6 +76,8 @@ public class Round {
         if (currPlayer.isHandEmpty()) {
           winner = currPlayer;
         }
+
+        turn++;
       }
 
       return winner;

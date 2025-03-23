@@ -91,7 +91,7 @@ public class Deck {
         }
 
         // Shuffle Hands (1 card, score = 40); use Color.NONE as it is not tied to a specific color.
-        tempList.add(new ShuffleHandsCard());
+        tempList.add(new ShuffleHandsCard(Color.NONE));
       
         // Add all the cards from tempList to the deck.
         deck.addAll(tempList);
