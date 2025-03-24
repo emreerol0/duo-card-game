@@ -101,12 +101,12 @@ public class Hand
         return cards.isEmpty();
     }
 
-
     private ArrayList<Card> getPlayableCards(Card topCard) 
     {
         if (!topCard.getIsCardValid()) {
             throw new IllegalArgumentException("Card is not valid");
         }
+
         return cards.stream().filter(card -> card.isPlayable(topCard)).collect(Collectors.toCollection(ArrayList::new));
     }
 }
