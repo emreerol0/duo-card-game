@@ -2,37 +2,28 @@ package DuoCardGame.Card;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.Random;
 
 import DuoCardGame.Enum.*;
 import DuoCardGame.Player.Player;
 import DuoCardGame.Game.Round;
 import DuoCardGame.Manager.TurnManager;;
 
-public class ShuffleHandsCard extends ActionCard {
-
-    private Color chosenColor;
-
+public class ShuffleHandsCard extends WildActionCard {
     // Default constructor
     public ShuffleHandsCard() 
     {
         super();
-        this.chosenColor = null;
     }
     // Full constructor
     public ShuffleHandsCard(Color color)
     {
         super(color, 40, ActionCardType.SHUFFLE_HANDS);
-        this.chosenColor = null;
     }
     // Copy constructor
     public ShuffleHandsCard(ShuffleHandsCard shuffleHandsCard) 
     {
         super(shuffleHandsCard);
-        this.chosenColor = shuffleHandsCard.chosenColor;
     }
 
     @Override
@@ -105,61 +96,5 @@ public class ShuffleHandsCard extends ActionCard {
         setChosenColor(chosenColor);
         round.getTurnManager().advance();
         return "New color: " + chosenColor.getName();
-    }
-
-    @Override
-    public Color getColor() {
-        return this.chosenColor != null ? this.chosenColor : super.getColor();
-    }
-
-    public Color getChosenColor() {
-        return this.chosenColor;
-    }
-
-    public void setChosenColor(Color chosenColor) {
-        this.chosenColor = chosenColor;
-    }
-    
-    private Color chooseNextColor(Player player) 
-    {
-        Map<Color, Integer> colorCount = new HashMap<>();
-        // Initialize counts for all valid colors.
-        for (Color color : Color.getColors()) 
-        {
-            colorCount.put(color, 0);
-        }
-        // Assumes that Hand has a getCards() method returning an ArrayList<Card>.
-        for (Card card : player.getHand().getCards()) 
-        {
-            if (card.getColor() != Color.NONE) 
-            {
-                colorCount.put(card.getColor(), colorCount.get(card.getColor()) + 1);
-            }
-        }
-        
-        int maxCount = -1;
-        ArrayList<Color> topColors = new ArrayList<>();
-        for (Map.Entry<Color, Integer> entry : colorCount.entrySet()) {
-            int count = entry.getValue();
-            if (count > maxCount) 
-            {
-                maxCount = count;
-                topColors.clear();
-                topColors.add(entry.getKey());
-            } else if (count == maxCount) 
-            {
-                topColors.add(entry.getKey());
-            }
-        }
-        
-        // Return the unique top color, or choose randomly if there is a tie.
-        if (topColors.size() == 1)
-        {
-            return topColors.get(0);
-        } else 
-        {
-            int randomIndex = new Random().nextInt(topColors.size());
-            return topColors.get(randomIndex);
-        }
     }
 }
