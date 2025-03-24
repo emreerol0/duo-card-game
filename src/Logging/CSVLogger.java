@@ -47,8 +47,8 @@ public class CSVLogger {
     /**
     * Logs the final winner row, e.g. "Winner,Player1,Score,503"
     */
-    public void logGameStatus(String gameInfo) {
-        logLine(gameInfo);
+    public void logWinner(String winner) {
+        logLine("Winner, " + winner);
     }
     
     private void initCSV(String filePath, List<Player> players) {

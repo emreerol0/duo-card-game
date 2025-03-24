@@ -71,6 +71,7 @@ public class Game {
     }
 
     this.announcer.announceGameWinner(gameWinner);
+    this.logger.logWinner(gameWinner.getName());
   }
 
   private List<Player> initializePlayers() {
