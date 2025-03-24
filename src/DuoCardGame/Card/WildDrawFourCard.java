@@ -73,5 +73,10 @@ public class WildDrawFourCard extends WildActionCard
     @Override
     public String applyStartingEffect(Round round) {
         return "Game can't start with Wild Draw Four. The card will be placed back and a new card will be drawn.";
-    }     
+    }
+
+    @Override
+    public boolean isPlayable(Card topCard) {
+        return false;
+    }
 }

@@ -7,15 +7,8 @@ import DuoCardGame.Card.Card;
 import Exceptions.DiscardPileIsEmptyException;
 
 public class DiscardPile extends Deck {
-
-
-  // Burayı bilemedim ??????????????????????????
-  // deck kendi constructorunda init i otomatik olarak çağırdığı için bu ve diğer pile da 109 kartla oluşuyo. 
-  // bu yüzden clear atılıyo burda.
     public DiscardPile() {
-        super(); // calls initDeck() from Deck
-        // Clear the deck so that the draw pile is initially empty.
-        getDeck().clear();
+        super(new Stack<>());
     }
 
     public DiscardPile(Stack<Card> deck) {

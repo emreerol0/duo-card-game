@@ -29,7 +29,7 @@ public class ShuffleHandsCard extends WildActionCard {
     @Override
     public String applyNormalEffect(Round round) {
             StringBuilder sb = new StringBuilder();
-            sb.append("All cards are gathered in the shuffle pile.");
+            sb.append("All cards are gathered in the shuffle pile. ");
             // 1. Get all players from the game engine.
             List<Player> players = round.getTurnManager().getPlayers(); // Assumed accessor
             
@@ -44,7 +44,7 @@ public class ShuffleHandsCard extends WildActionCard {
             
             // 3. The current player shuffles the pile.
             Player currentPlayer = round.getTurnManager().getCurrentPlayer();
-            sb.append(currentPlayer.getName()).append(" redistributes the cards.");
+            sb.append(currentPlayer.getName()).append(" redistributes the cards. ");
             Collections.shuffle(shufflePile);
             
             // 4. Determine redistribution order using the TurnManager.

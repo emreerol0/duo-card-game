@@ -10,13 +10,8 @@ import DuoCardGame.Card.*;
 import Exceptions.DrawPileIsEmptyException;
 
 public class DrawPile extends Deck {
-  // Burayı bilemedim ??????????????????????????
-  // deck kendi constructorunda init i otomatik olarak çağırdığı için bu ve diğer pile da 109 kartla oluşuyo. 
-  // bu yüzden clear atılıyo burda.
     public DrawPile() {
-        super(); // calls initDeck() from Deck
-        // Clear the deck so that the draw pile is initially empty.
-        getDeck().clear();
+        super(new Stack<>());
     }
 
     public DrawPile(Stack<Card> deck) {
@@ -48,9 +43,9 @@ public class DrawPile extends Deck {
             throw new IllegalStateException("Not enough cards in the discard pile to replenish the draw pile.");
         }
 
-        resetChosenColors(discardPile);
         // Temporarily remove the top card to keep it in the discard pile.
         Card topCard = discardPile.getDeck().pop();
+        resetChosenColors(discardPile);
         // Gather the remaining cards.
         List<Card> newDrawCards = new ArrayList<>(discardPile.getDeck());
         // Clear the discard pile.
@@ -63,16 +58,15 @@ public class DrawPile extends Deck {
         getDeck().addAll(newDrawCards);
     }
 
+    // reset the chosen colors for wild cards
     public void resetChosenColors(DiscardPile discardPile) {
         for (Card card: discardPile.getDeck()) {
-            if (card instanceof ShuffleHandsCard) {
-                ((ShuffleHandsCard)card).setChosenColor(null);
-            }
-            if (card instanceof WildCard) {
-                ((WildCard)card).setChosenColor(null);
-            }
-            if (card instanceof WildDrawFourCard) {
-                ((WildDrawFourCard)card).setChosenColor(null);
+            if (card.isActionCard()) {
+                ActionCard actionCard = (ActionCard)card;
+                if (actionCard.isWild()) {
+                    WildActionCard wildActionCard = (WildActionCard)actionCard;
+                    wildActionCard.setChosenColor(null);
+                }
             }
         }
     }

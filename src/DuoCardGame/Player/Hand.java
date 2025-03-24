@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.stream.Collectors;
 
 import DuoCardGame.Card.Card;
+import DuoCardGame.Card.WildDrawFourCard;
 
 public class Hand 
 {
@@ -55,13 +56,22 @@ public class Hand
     {
         return cards.stream().mapToInt(Card::getCardScore).sum();
     }
-    
-    public ArrayList<Card> getPlayableCards(Card topCard) 
-    {
-        if (!topCard.getIsCardValid()) {
-            throw new IllegalArgumentException("Card is not valid");
+
+    public ArrayList<Card> getPlayableCardsRespectingRules(Card topCard) {
+        ArrayList<Card> allPlayable = getPlayableCards(topCard);
+
+        // Count non-WildDrawFour playable cards
+        boolean hasNonWildDrawFour = allPlayable.stream()
+            .anyMatch(card -> !(card instanceof WildDrawFourCard));
+
+        if (hasNonWildDrawFour) {
+            // Exclude WildDrawFourCards from result
+            return allPlayable.stream()
+                .filter(card -> !(card instanceof WildDrawFourCard))
+                .collect(Collectors.toCollection(ArrayList::new));
         }
-        return cards.stream().filter(card -> card.isPlayable(topCard)).collect(Collectors.toCollection(ArrayList::new));
+
+        return allPlayable; // only WildDrawFour is playable
     }
 
     public void remove(Card card) 
@@ -78,7 +88,6 @@ public class Hand
         return removedCards;
     }
 
-
     public void addCard(Card card) 
     {
         if (!card.getIsCardValid()) {
@@ -90,5 +99,14 @@ public class Hand
     public boolean isEmpty() 
     {
         return cards.isEmpty();
+    }
+
+
+    private ArrayList<Card> getPlayableCards(Card topCard) 
+    {
+        if (!topCard.getIsCardValid()) {
+            throw new IllegalArgumentException("Card is not valid");
+        }
+        return cards.stream().filter(card -> card.isPlayable(topCard)).collect(Collectors.toCollection(ArrayList::new));
     }
 }

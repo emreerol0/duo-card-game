@@ -1,7 +1,6 @@
 package DuoCardGame.Player;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 
 import DuoCardGame.Card.*;
 import DuoCardGame.Deck.DrawPile;
@@ -77,17 +76,7 @@ public class Player
     this.score = score;
   }
 
-  //Methods
-  public void drawCard(Card card) // bu ve alttaki eğer randomize eklemezsek tek private method eklenebilir
-  {
-    if (!card.getIsCardValid()) 
-    {
-      throw new IllegalArgumentException("Card is not valid");
-    }
-      hand.addCard(card);
-  }
-
-  public void drawRandomCard(Card card) 
+  public void drawCard(Card card)
   {
     if (!card.getIsCardValid()) 
     {
@@ -103,55 +92,25 @@ public class Player
 
   public PlayerMove playTurn(Card topCard, DrawPile drawPile) 
   {
-    if (!topCard.getIsCardValid()) 
-    {
-        throw new IllegalArgumentException("Card is not valid");
-    }
-    
-    ArrayList<Card> playableCards = hand.getPlayableCards(topCard);
-
-    Card drawnCard = null;
-
-    if (playableCards.isEmpty()) 
-    {
-      drawnCard = handleDrawCard(topCard, drawPile);
-    }
-    
-    playableCards = hand.getPlayableCards(topCard);
-
-    // --- Additional Rule Implementation ---
-    // For each Wild Draw Four card, remove it if the player holds any
-    // non-wild card matching the current discard color.
-    Iterator<Card> iterator = playableCards.iterator();
-    while (iterator.hasNext()) {
-        Card card = iterator.next();
-        if (card instanceof WildDrawFourCard) {
-            boolean hasMatchingCard = false;
-            for (Card handCard : hand.getCards()) {
-                if (!(handCard instanceof WildDrawFourCard) &&
-                    handCard.getColor().equals(topCard.getColor()) &&
-                    handCard.isPlayable(topCard)) {
-                    hasMatchingCard = true;
-                    break;
-                }
-            }
-            if (hasMatchingCard) {
-                iterator.remove();
-            }
-        }
-    }
-    // --- End of Additional Rule ---
-
-    if (playableCards.isEmpty()) 
-    {
-      return new PlayerMove(this, null, drawnCard);
-    }
-
-    Card cardToPlay = selectCardToPlay(topCard, playableCards);
-    hand.remove(cardToPlay);
-
-    return new PlayerMove(this, cardToPlay, drawnCard);
-  }
+      if (!topCard.getIsCardValid()) {
+          throw new IllegalArgumentException("Card is not valid");
+      }
+  
+      ArrayList<Card> playableCards = hand.getPlayableCardsRespectingRules(topCard);
+      Card drawnCard = null;
+  
+      if (playableCards.isEmpty()) {
+          drawnCard = handleDrawCard(topCard, drawPile);
+          playableCards = hand.getPlayableCardsRespectingRules(topCard);
+          if (playableCards.isEmpty()) {
+              return new PlayerMove(this, null, drawnCard);
+          }
+      }
+  
+      Card cardToPlay = selectCardToPlay(topCard, playableCards);
+      hand.remove(cardToPlay);
+      return new PlayerMove(this, cardToPlay, drawnCard);
+  }  
 
   private Card handleDrawCard(Card topCard, DrawPile drawPile) 
   {

@@ -19,14 +19,6 @@ public class Announcer {
      * players and their 7 cards, and the starting card of the discard pile.
      *
      * @param info A formatted string containing game setup details.
-     * 
-     * Örnek:
-     * // 1. Game Setup Announcement
-        String setupInfo = "Dealer: Alice\n" +
-                           "Player1: [Blue 5, Red 2, Yellow 9, Blue 7, Green 4, Red 1, Yellow 3]\n" +
-                           "Player2: [Green 5, Blue 8, Red 4, Yellow 1, Blue 6, Green 2, Red 3]\n" +
-                           "Player3: [Red 8, Yellow 4, Blue 2, Green 7, Red 3, Yellow 6, Blue 9]\n" +
-                           "Starting card of Discard Pile: Blue 5";
      */
     public void announceRoundStart(String dealer, List<Player> players, Card startingCard) {
         StringBuilder sb = new StringBuilder();
@@ -48,16 +40,6 @@ public class Announcer {
      * the current player, and the action (playing a card or drawing one).
      *
      * @param info A formatted string containing turn details.
-     * 
-     * Örnek:
-     *  String turn1 = "Game Direction: LEFT\n" +
-                       "Player1 plays Blue 7";
-
-        String turn2 = "Game Direction: LEFT\n" +
-                       "Player2 plays ReverseCard (Reverses game direction)";
-
-        String turn3 = "Game Direction: RIGHT\n" +
-                       "Player3 draws card: Yellow 2";
      */
     public void announceTurn(Direction gameDirection, PlayerMove playerMove, 
                             List<Player> players, Card topCard, String effect) {
@@ -81,8 +63,9 @@ public class Announcer {
               .append(" played ")
               .append(playerMove.getPlayedCard())
               .append(". ");
-    
+            
             if (playerMove.isActionCardPlayed()) {
+                sb.append("\n");
                 sb.append(effect);
             } 
 
@@ -103,10 +86,6 @@ public class Announcer {
      * Announces the end of the round.
      *
      * @param info A formatted string summarizing the round end.
-     * 
-     * Örnek:
-     * String roundEndInfo = "Round Summary: Player1 wins the round, earning 50 points.";
-     * 
      */
     public void announceRoundEnd(int roundCount, Player winner) {
         StringBuilder sb = new StringBuilder();
@@ -121,9 +100,6 @@ public class Announcer {
      * Announces the game winner and final score.
      *
      * @param info A formatted string stating the winner and the score.
-     * 
-     * Örnek:
-     * String winnerInfo = "Player1 won the game\nScore: 503";
      */
     public void announceGameWinner(Player gameWinner) {
         StringBuilder sb = new StringBuilder();
