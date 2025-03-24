@@ -1,6 +1,7 @@
 package DuoCardGame.Player;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.stream.Collectors;
 
 import DuoCardGame.Card.Card;
@@ -8,7 +9,7 @@ import DuoCardGame.Card.WildDrawFourCard;
 
 public class Hand 
 {
-    private ArrayList<Card> cards;  
+    private List<Card> cards;  
     private Boolean isValidHand = false; // isValidHand is not used in the code, so it should be removed
 
     // Default constructor
@@ -18,7 +19,7 @@ public class Hand
     }
 
     // Full constructor
-    public Hand(ArrayList<Card> cards) 
+    public Hand(List<Card> cards) 
     {
         this.cards = cards;
         this.isValidHand = true;
@@ -31,12 +32,12 @@ public class Hand
         this.isValidHand = hand.isValidHand;
     }
     // Getters and Setters
-    public ArrayList<Card> getCards() 
+    public List<Card> getCards() 
     {
         return cards;
     }
     
-    public void setCards(ArrayList<Card> cards) 
+    public void setCards(List<Card> cards) 
     {
         this.cards = cards;
     }
@@ -57,8 +58,8 @@ public class Hand
         return cards.stream().mapToInt(Card::getCardScore).sum();
     }
 
-    public ArrayList<Card> getPlayableCardsRespectingRules(Card topCard) {
-        ArrayList<Card> allPlayable = getPlayableCards(topCard);
+    public List<Card> getPlayableCardsRespectingRules(Card topCard) {
+        List<Card> allPlayable = getPlayableCards(topCard);
 
         // Count non-WildDrawFour playable cards
         boolean hasNonWildDrawFour = allPlayable.stream()
@@ -81,9 +82,9 @@ public class Hand
         }
         cards.remove(card);
     }
-    public ArrayList<Card> removeAllCards() 
+    public List<Card> removeAllCards() 
     {
-        ArrayList<Card> removedCards = new ArrayList<>(cards);
+        List<Card> removedCards = new ArrayList<>(cards);
         cards.clear();
         return removedCards;
     }
@@ -101,7 +102,7 @@ public class Hand
         return cards.isEmpty();
     }
 
-    private ArrayList<Card> getPlayableCards(Card topCard) 
+    private List<Card> getPlayableCards(Card topCard) 
     {
         if (!topCard.getIsCardValid()) {
             throw new IllegalArgumentException("Card is not valid");

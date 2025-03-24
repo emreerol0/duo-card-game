@@ -103,7 +103,8 @@ public class Announcer {
      */
     public void announceGameWinner(Player gameWinner) {
         StringBuilder sb = new StringBuilder();
-        sb.append("The game ended. The game winner: ").append(gameWinner.getName());
+        sb.append("The game ended. \nWinner: ").append(gameWinner.getName()).append("\n");
+        sb.append("Score: ").append(gameWinner.getScore());
 
         System.out.println("+++ Game Winner +++");
         System.out.println(sb);

@@ -6,7 +6,7 @@ import DuoCardGame.Player.Player;
 
 public class ScoreManager {
 
-    private static final int WINNING_SCORE = 500;
+    private final int WINNING_SCORE = 500;
 
     // Empty default constructor.
     public ScoreManager() {

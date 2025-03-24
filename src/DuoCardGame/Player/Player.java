@@ -1,6 +1,7 @@
 package DuoCardGame.Player;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import DuoCardGame.Card.*;
 import DuoCardGame.Deck.DrawPile;
@@ -96,7 +97,7 @@ public class Player
           throw new IllegalArgumentException("Card is not valid");
       }
   
-      ArrayList<Card> playableCards = hand.getPlayableCardsRespectingRules(topCard);
+      List<Card> playableCards = hand.getPlayableCardsRespectingRules(topCard);
       Card drawnCard = null;
   
       if (playableCards.isEmpty()) {
@@ -131,11 +132,11 @@ public class Player
     }
   }
 
-  private Card selectCardToPlay(Card topCard, ArrayList<Card> playableCards) 
+  private Card selectCardToPlay(Card topCard, List<Card> playableCards) 
   {
-    ArrayList<Card> colorMatch = new ArrayList<>();
-    ArrayList<Card> valueMatch = new ArrayList<>();
-    ArrayList<Card> wildCards = new ArrayList<>();
+    List<Card> colorMatch = new ArrayList<>();
+    List<Card> valueMatch = new ArrayList<>();
+    List<Card> wildCards = new ArrayList<>();
     
     // Categorize playable cards
     for (Card card : playableCards) 
@@ -171,7 +172,7 @@ public class Player
     }
     
     // Build a list of options based on available categories.
-    ArrayList<String> options = new ArrayList<>();
+    List<String> options = new ArrayList<>();
     if (!colorMatch.isEmpty()) options.add("color");
     if (!valueMatch.isEmpty()) options.add("value");
     if (!wildCards.isEmpty()) options.add("wild");
@@ -193,7 +194,7 @@ public class Player
     }
   }
 
-  private Card getHighestScoreCard(ArrayList<Card> cards) 
+  private Card getHighestScoreCard(List<Card> cards) 
   {
     Card highest = cards.get(0);
     for (Card card : cards) {
@@ -204,7 +205,7 @@ public class Player
     return highest;
   }
 
-  private Card getRandomCard(ArrayList<Card> cards) 
+  private Card getRandomCard(List<Card> cards) 
   {
     int randomIndex = (int) (Math.random() * cards.size());
     return cards.get(randomIndex);

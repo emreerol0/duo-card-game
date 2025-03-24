@@ -34,11 +34,11 @@ public class ShuffleHandsCard extends WildActionCard {
             List<Player> players = round.getTurnManager().getPlayers(); // Assumed accessor
             
             // 2. Collect all cards from every player's hand into a Shuffle Pile.
-            ArrayList<Card> shufflePile = new ArrayList<>();
+            List<Card> shufflePile = new ArrayList<>();
             for (Player player : players) 
             {
                 // Assume that Hand has a method removeAllCards() that empties the hand and returns its cards.
-                ArrayList<Card> cardsFromHand = player.getHand().removeAllCards();
+                List<Card> cardsFromHand = player.getHand().removeAllCards();
                 shufflePile.addAll(cardsFromHand);
             }
             
