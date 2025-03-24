@@ -8,6 +8,7 @@ import java.util.Stack;
 import DuoCardGame.Card.*;
 
 import Exceptions.DrawPileIsEmptyException;
+import Exceptions.DrawPileNotEmptyException;
 
 public class DrawPile extends Deck {
     public DrawPile() {
@@ -38,9 +39,13 @@ public class DrawPile extends Deck {
      * @param discardPile the discard pile from which to replenish the draw pile.
      * @throws IllegalStateException if there are not enough cards in the discard pile.
      */
-    public void replenishDrawPile(DiscardPile discardPile) {
+    public void replenishDrawPile(DiscardPile discardPile) throws DrawPileNotEmptyException {
         if (discardPile.size() <= 1) {
             throw new IllegalStateException("Not enough cards in the discard pile to replenish the draw pile.");
+        }
+
+        if (this.size() > 0) {
+            throw new DrawPileNotEmptyException("Can't replenish the draw pile because it is not empty.");
         }
 
         // Temporarily remove the top card to keep it in the discard pile.

@@ -25,15 +25,15 @@ public class DiscardPile extends Deck {
     }
 
     /**
-     * Returns the top card of the discard pile without removing it.
-     * If the discard pile is empty, throws an exception.
-     *
-     * @return the top card.
-          * @throws DiscardPileIsEmptyException if the discard pile is empty.
-          */
-         public Card getTopCard() throws DiscardPileIsEmptyException {
+    * Returns the top card of the discard pile without removing it.
+    * If the discard pile is empty, throws an exception.
+    *
+    * @return the top card.
+    * @throws DiscardPileIsEmptyException if the discard pile is empty.
+    */
+    public Card getTopCard() throws DiscardPileIsEmptyException {
         if (isEmpty()) {
-            throw new DiscardPileIsEmptyException();
+        throw new DiscardPileIsEmptyException();
         }
         return getDeck().peek();
     }

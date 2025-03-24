@@ -11,6 +11,7 @@ import DuoCardGame.Card.ActionCard;
 
 import Exceptions.DeckIsEmptyException;
 import Exceptions.DrawPileIsEmptyException;
+import Exceptions.DrawPileNotEmptyException;
 import Exceptions.PlayerMoveIsNotValidException;
 import Exceptions.RoundObjectIsNotValidException;
 
@@ -47,7 +48,8 @@ public class Round {
 
   public Player playRound(Announcer announcer) throws RoundObjectIsNotValidException, 
                                                       DrawPileIsEmptyException, 
-                                                      PlayerMoveIsNotValidException {
+                                                      PlayerMoveIsNotValidException, 
+                                                      DrawPileNotEmptyException {
     if (this.isValid) {
       Player winner = null;
       while (winner == null) {

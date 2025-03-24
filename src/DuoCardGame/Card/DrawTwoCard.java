@@ -1,6 +1,7 @@
 package DuoCardGame.Card;
 
 import Exceptions.DrawPileIsEmptyException;
+import Exceptions.DrawPileNotEmptyException;
 import DuoCardGame.Enum.Color;
 import DuoCardGame.Enum.ActionCardType;
 import DuoCardGame.Game.Round;
@@ -53,9 +54,9 @@ public class DrawTwoCard extends ActionCard
 
         round.getTurnManager().advance();
 
-    } catch (DrawPileIsEmptyException e) 
+    } catch (DrawPileIsEmptyException | DrawPileNotEmptyException e) 
     {
-        System.err.println("Draw pile is empty. Cannot draw cards: " + e.getMessage());
+      e.printStackTrace();
     }
 
     return sb.toString();

@@ -15,46 +15,18 @@ public class CSVLogger {
         this.filePath = filePath;
         initCSV(filePath, players); 
     }
-    
-    private void initCSV(String filePath, List<Player> players) {
-        try (PrintWriter pw = new PrintWriter(new FileWriter(filePath, false))) {
-            pw.print(""); // clear
-        } catch (IOException e) {
-            System.err.println("Error resetting CSV file: " + e.getMessage());
-        }
-    
-        // Auto-generate header
-        StringBuilder header = new StringBuilder("Round");
-        for (Player player : players) {
-            header.append(",").append(player.getName());
-        }
-        logHeader(header.toString());
-    }
 
     /**
-     * Logs a single line to the CSV file (in append mode).
-     *
-     * @param csvLine The CSV-formatted string to append.
-     */
-    private void logLine(String csvLine) {
-        try (PrintWriter pw = new PrintWriter(new FileWriter(filePath, true))) {
-            pw.println(csvLine);
-        } catch (IOException e) {
-            System.err.println("Error writing to CSV file: " + e.getMessage());
-        }
-    }
-
-    /**
-     * Logs the header row, e.g. "Round,Player1,Player2,Player3,Player4"
-     */
+    * Logs the header row, e.g. "Round,Player1,Player2,Player3,Player4"
+    */
     public void logHeader(String headerLine) {
         logLine(headerLine);
     }
 
     /**
-     * Logs the status for one round in CSV format,
-     * e.g. "1,200,100,0,0" if Round=1 and players' scores are 200,100,0,0.
-     */
+    * Logs the status for one round in CSV format,
+    * e.g. "1,200,100,0,0" if Round=1 and players' scores are 200,100,0,0.
+    */
     public void logRoundStatus(int roundCount, List<Player> players, Player winner) {
         StringBuilder line = new StringBuilder("Round " + roundCount + ", ");
     
@@ -73,9 +45,37 @@ public class CSVLogger {
     }
     
     /**
-     * Logs the final winner row, e.g. "Winner,Player1,Score,503"
-     */
+    * Logs the final winner row, e.g. "Winner,Player1,Score,503"
+    */
     public void logGameStatus(String gameInfo) {
         logLine(gameInfo);
+    }
+    
+    private void initCSV(String filePath, List<Player> players) {
+        try (PrintWriter pw = new PrintWriter(new FileWriter(filePath, false))) {
+            pw.print(""); // clear
+        } catch (IOException e) {
+            System.err.println("Error resetting CSV file: " + e.getMessage());
+        }
+    
+        // Auto-generate header
+        StringBuilder header = new StringBuilder("Round");
+        for (Player player : players) {
+            header.append(",").append(player.getName());
+        }
+        logHeader(header.toString());
+    }
+
+    /**
+    * Logs a single line to the CSV file (in append mode).
+    *
+    * @param csvLine The CSV-formatted string to append.
+    */
+    private void logLine(String csvLine) {
+        try (PrintWriter pw = new PrintWriter(new FileWriter(filePath, true))) {
+            pw.println(csvLine);
+        } catch (IOException e) {
+            System.err.println("Error writing to CSV file: " + e.getMessage());
+        }
     }
 }

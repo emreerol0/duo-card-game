@@ -26,16 +26,8 @@ public class PlayerMove {
     return player;
   }
 
-  public void setPlayer(Player player) {
-    this.player = player;
-  }
-
   public Card getPlayedCard() {
     return playedCard;
-  }
-
-  public void setPlayedCard(Card playedCard) {
-    this.playedCard = playedCard;
   }
 
   public boolean isCardDrawn() {
@@ -52,10 +44,6 @@ public class PlayerMove {
 
   public Card getDrawnCard() {
     return this.drawnCard;
-  }
-
-  public void setDrawnCard(Card drawnCard) {
-    this.drawnCard = drawnCard;
   }
 
   public boolean isValid() {

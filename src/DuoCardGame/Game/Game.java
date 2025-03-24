@@ -13,6 +13,7 @@ import DuoCardGame.Manager.*;
 import Exceptions.DeckIsEmptyException;
 import Exceptions.DiscardPileIsEmptyException;
 import Exceptions.DrawPileIsEmptyException;
+import Exceptions.DrawPileNotEmptyException;
 import Exceptions.PlayerMoveIsNotValidException;
 import Exceptions.RoundObjectIsNotValidException;
 import Logging.CSVLogger;
@@ -63,7 +64,8 @@ public class Game {
               | DrawPileIsEmptyException 
               | DiscardPileIsEmptyException
               | PlayerMoveIsNotValidException
-              | DeckIsEmptyException e) {
+              | DeckIsEmptyException
+              | DrawPileNotEmptyException e) {
         e.printStackTrace();
       }
     }
