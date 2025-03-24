@@ -5,7 +5,7 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.List;
 
-import DuoCardGame.Player;
+import DuoCardGame.Player.Player;
 
 public class CSVLogger {
 
@@ -79,23 +79,3 @@ public class CSVLogger {
         logLine(gameInfo);
     }
 }
-
-
-/*
-    Örnek Kullanım:
- *      
- *      CSVLogger logger = new CSVLogger("sample.csv");
-        
-        // 1. Write the header row
-        logger.logHeader("Round,Player1,Player2,Player3,Player4");
-        
-        // 2. Suppose we have 2 rounds of data:
-        // Round 1: P1=200, P2=100, P3=0, P4=0
-        logger.logRoundStatus("1,200,100,0,0");
-        
-        // Round 2: P1=300, P2=0, P3=0, P4=0
-        logger.logRoundStatus("2,300,0,0,0");
-        
-        // 3. Final winner row
-        logger.logGameStatus("Winner,Player1");
- */
